@@ -10,15 +10,25 @@ class VolumeFormat {
   static String display(int volumeMl, VolumeUnit unit) {
     if (unit == VolumeUnit.ml) return '$volumeMl ml';
     final oz = ozFromMl(volumeMl);
-    final text = oz == oz.roundToDouble()
-        ? '${oz.toInt()}'
+    final rounded = oz.roundToDouble();
+    final text = (oz - rounded).abs() < 0.05
+        ? '${rounded.toInt()}'
         : oz.toStringAsFixed(1);
     return '$text oz';
   }
 
+  static String displayCompact(int volumeMl, VolumeUnit unit) {
+    if (unit == VolumeUnit.ml) return '$volumeMl';
+    return displayOzCompact(volumeMl);
+  }
+
+  static String unitLabel(VolumeUnit unit) =>
+      unit == VolumeUnit.ml ? 'ml' : 'oz';
+
   static String displayOzCompact(int volumeMl) {
     final oz = ozFromMl(volumeMl);
-    if (oz == oz.roundToDouble()) return '${oz.toInt()}';
+    final rounded = oz.roundToDouble();
+    if ((oz - rounded).abs() < 0.05) return '${rounded.toInt()}';
     return oz.toStringAsFixed(1);
   }
 }

@@ -46,9 +46,10 @@ class _SlideDrinkPageState extends State<SlideDrinkPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final ozText = _oz == _oz.roundToDouble()
-        ? '${_oz.toInt()}'
-        : _oz.toStringAsFixed(1);
+    final unit = HydrationStore.of().unit;
+    final volumeMl = VolumeFormat.mlFromOz(_oz);
+    final amountText = VolumeFormat.displayCompact(volumeMl, unit);
+    final unitLabel = VolumeFormat.unitLabel(unit);
     return Scaffold(
       body: QwScreenShell(
         padding: EdgeInsets.zero,
@@ -105,7 +106,7 @@ class _SlideDrinkPageState extends State<SlideDrinkPage> {
                 textBaseline: TextBaseline.alphabetic,
                 children: [
                   Text(
-                    ozText,
+                    amountText,
                     style: const TextStyle(
                       color: QwColors.ink,
                       fontSize: 72,
@@ -113,9 +114,9 @@ class _SlideDrinkPageState extends State<SlideDrinkPage> {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  const Text(
-                    'oz',
-                    style: TextStyle(
+                  Text(
+                    unitLabel,
+                    style: const TextStyle(
                       fontSize: 20,
                       color: QwColors.muted,
                       fontWeight: FontWeight.w800,
@@ -134,6 +135,7 @@ class _SlideDrinkPageState extends State<SlideDrinkPage> {
                   oz: _oz,
                   minOz: _minOz,
                   maxOz: _maxOz,
+                  unit: unit,
                   onChanged: (v) => setState(() => _oz = v.round().toDouble()),
                 ),
               ),

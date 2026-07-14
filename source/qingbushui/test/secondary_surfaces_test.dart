@@ -24,22 +24,22 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(l10nTestApp(Scaffold(body: HistoryTab(onNavTap: (_) {})),
-      ),
+    await tester.pumpWidget(
+      l10nTestApp(Scaffold(body: HistoryTab(onNavTap: (_) {}))),
     );
     await tester.pumpAndSettle();
     expect(find.text('Day'), findsOneWidget);
     expect(find.text('Daily Average'), findsOneWidget);
 
-    await tester.pumpWidget(l10nTestApp(Scaffold(body: InsightsTab(onNavTap: (_) {})),
-      ),
+    await tester.pumpWidget(
+      l10nTestApp(Scaffold(body: InsightsTab(onNavTap: (_) {}))),
     );
     await tester.pumpAndSettle();
     expect(find.text('INSIGHTS'), findsOneWidget);
     expect(find.text('Water Drinking'), findsOneWidget);
 
-    await tester.pumpWidget(l10nTestApp(Scaffold(body: MeTab(onNavTap: (_) {})),
-      ),
+    await tester.pumpWidget(
+      l10nTestApp(Scaffold(body: MeTab(onNavTap: (_) {}))),
     );
     await tester.pumpAndSettle();
     expect(find.text('Me'), findsWidgets);
@@ -56,5 +56,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Your daily goal is'), findsOneWidget);
     expect(find.text('Start hydrating'), findsOneWidget);
+  });
+
+  testWidgets('history chart shows a designed empty placeholder', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      l10nTestApp(Scaffold(body: HistoryTab(onNavTap: (_) {}))),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('empty-history-chart')), findsOneWidget);
+    expect(find.text('No history records yet'), findsOneWidget);
   });
 }

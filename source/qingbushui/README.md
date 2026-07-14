@@ -19,7 +19,8 @@ flutter analyze
 
 ## 文档
 
-见 [docs/](docs/)：产品 Brief、调研、架构、竞品分析。
+- **[docs/产品说明.md](docs/产品说明.md)** — 产品说明（功能、流程、验收、路线图）
+- 其他：`docs/PROJECT_BRIEF.md`、`docs/ARCHITECTURE.md`、`docs/FEATURES.md` 等
 
 ## V1 功能
 

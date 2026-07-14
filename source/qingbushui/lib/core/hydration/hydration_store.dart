@@ -21,6 +21,7 @@ class HydrationStore extends ChangeNotifier {
 
   UserProfile? _profile;
   List<IntakeRecord> _records = [];
+  int? _lastDrinkVolumeMl;
   VolumeUnit _unit = VolumeUnit.oz;
   ThemeMode _themeMode = ThemeMode.system;
   AppLocale _locale = AppLocale.zh;
@@ -28,6 +29,7 @@ class HydrationStore extends ChangeNotifier {
 
   UserProfile? get profile => _profile;
   List<IntakeRecord> get records => List.unmodifiable(_records);
+  int? get lastDrinkVolumeMl => _lastDrinkVolumeMl;
   VolumeUnit get unit => _unit;
   ThemeMode get themeMode => _themeMode;
   AppLocale get locale => _locale;
@@ -72,6 +74,7 @@ class HydrationStore extends ChangeNotifier {
         note: m['note'] as String?,
       );
     }).toList();
+    _lastDrinkVolumeMl = p.getInt('lastDrinkVolumeMl');
     _unit = VolumeUnit.values[p.getInt('unit') ?? VolumeUnit.oz.index];
     _themeMode = ThemeMode.values[p.getInt('themeMode') ?? 0];
     _locale = AppLocale.fromCode(p.getString('locale'));
@@ -156,6 +159,8 @@ class HydrationStore extends ChangeNotifier {
       note: note,
     );
     _records = [record, ..._records];
+    _lastDrinkVolumeMl = volumeMl;
+    await _prefs!.setInt('lastDrinkVolumeMl', volumeMl);
     await _persistRecords();
     notifyListeners();
   }

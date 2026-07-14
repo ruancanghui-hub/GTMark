@@ -3,6 +3,9 @@ import 'package:flutter_modular/flutter_modular.dart';
 
 import '../../app/qing_theme.dart';
 import '../../core/hydration/drink_catalog.dart';
+import '../../core/hydration/hydration_store.dart';
+import '../../core/hydration/models.dart';
+import '../../core/hydration/volume_format.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/assets/qw_assets.dart';
 import '../../shared/widgets/qw_asset_icon.dart';
@@ -15,6 +18,11 @@ class DrinkSelectPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final store = HydrationStore.of();
+    final unit = store.unit;
+    final lastDrinkOz = store.lastDrinkVolumeMl == null
+        ? null
+        : VolumeFormat.ozFromMl(store.lastDrinkVolumeMl!);
     final presets = DrinkCatalog.all();
     final water = presets.where((p) => p.section == 'WATER').toList();
     final other = presets.where((p) => p.section == 'OTHER').toList();
@@ -26,7 +34,10 @@ class DrinkSelectPage extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-              child: _Header(onBack: () => Modular.to.pop(), title: l10n.chooseYourSip),
+              child: _Header(
+                onBack: () => Modular.to.pop(),
+                title: l10n.chooseYourSip,
+              ),
             ),
             Expanded(
               child: ListView(
@@ -34,9 +45,23 @@ class DrinkSelectPage extends StatelessWidget {
                 children: [
                   _HeroCard(title: l10n.buildYourCup),
                   const SizedBox(height: 22),
-                  _section(context, l10n.sectionWater, water, isWater: true),
+                  _section(
+                    context,
+                    l10n.sectionWater,
+                    water,
+                    unit: unit,
+                    lastDrinkOz: lastDrinkOz,
+                    isWater: true,
+                  ),
                   const SizedBox(height: 26),
-                  _section(context, l10n.sectionOther, other, isWater: false),
+                  _section(
+                    context,
+                    l10n.sectionOther,
+                    other,
+                    unit: unit,
+                    lastDrinkOz: lastDrinkOz,
+                    isWater: false,
+                  ),
                 ],
               ),
             ),
@@ -50,6 +75,8 @@ class DrinkSelectPage extends StatelessWidget {
     BuildContext context,
     String title,
     List<DrinkPreset> items, {
+    required VolumeUnit unit,
+    required double? lastDrinkOz,
     required bool isWater,
   }) {
     return Column(
@@ -71,9 +98,7 @@ class DrinkSelectPage extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             QwGlassChip(
-              asset: isWater
-                  ? QwAssets.drinkWaterGlass
-                  : QwAssets.drinkCoffee,
+              asset: isWater ? QwAssets.drinkWaterGlass : QwAssets.drinkCoffee,
               label: AppLocalizations.of(context).choicesCount(items.length),
             ),
           ],
@@ -89,19 +114,26 @@ class DrinkSelectPage extends StatelessWidget {
             childAspectRatio: 0.76,
           ),
           itemCount: items.length,
-          itemBuilder: (_, i) => _drinkItem(context, items[i]),
+          itemBuilder: (_, i) =>
+              _drinkItem(context, items[i], unit, lastDrinkOz),
         ),
       ],
     );
   }
 
-  Widget _drinkItem(BuildContext context, DrinkPreset preset) {
+  Widget _drinkItem(
+    BuildContext context,
+    DrinkPreset preset,
+    VolumeUnit unit,
+    double? lastDrinkOz,
+  ) {
     return Builder(
       builder: (context) {
         final l10n = AppLocalizations.of(context);
         final label = l10n.drinkPresetLabel(preset.labelKey);
         final color = Color(preset.fillColor);
         final asset = QwAssets.drinkIconFor(preset.type, label: label);
+        final displayOz = lastDrinkOz ?? preset.defaultOz;
         return Material(
           color: Colors.transparent,
           child: InkWell(
@@ -109,7 +141,7 @@ class DrinkSelectPage extends StatelessWidget {
               '/drink/slide',
               arguments: {
                 'type': preset.type.index,
-                'oz': preset.defaultOz,
+                'oz': displayOz,
                 'label': preset.labelKey,
               },
             ),
@@ -179,7 +211,10 @@ class DrinkSelectPage extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${preset.defaultOz.toStringAsFixed(0)} oz',
+                    VolumeFormat.display(
+                      VolumeFormat.mlFromOz(displayOz),
+                      unit,
+                    ),
                     style: const TextStyle(
                       color: QwColors.primary,
                       fontWeight: FontWeight.w900,

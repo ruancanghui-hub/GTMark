@@ -54,4 +54,44 @@ void main() {
     expect(find.text('Water'), findsOneWidget);
     expect(find.textContaining('8'), findsWidgets);
   });
+
+  testWidgets('Today dashboard follows global ml unit', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    SharedPreferences.setMockInitialValues({});
+    await HydrationStore.init();
+    await HydrationStore.of().setUnit(VolumeUnit.ml);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: HomeTab(onNavTap: (_) {})),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('237 ml'), findsOneWidget);
+    expect(find.text('591 ml'), findsOneWidget);
+    expect(find.textContaining('oz'), findsNothing);
+  });
+
+  testWidgets('Today dashboard surfaces the last saved drink amount', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    SharedPreferences.setMockInitialValues({'lastDrinkVolumeMl': 414});
+    await HydrationStore.init();
+
+    await pumpL10nApp(tester, Scaffold(body: HomeTab(onNavTap: (_) {})));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Last'), findsOneWidget);
+    expect(find.text('14 oz'), findsOneWidget);
+  });
 }

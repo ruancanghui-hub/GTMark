@@ -104,7 +104,11 @@ class _HistoryTabState extends State<HistoryTab>
                   ),
                 ],
               ),
-              child: _tab.index == 2
+              child: totals.every((total) => total == 0)
+                  ? _EmptyHistoryChart(
+                      message: AppLocalizations.of(context).noHistoryRecords,
+                    )
+                  : _tab.index == 2
                   ? _lineChart(totals, goalOz)
                   : _barChart(totals, goal),
             ),
@@ -414,7 +418,9 @@ class _HistoryTabState extends State<HistoryTab>
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                DateFormat.yMMMd(locale).add_Hm().format(recordedAt),
+                                DateFormat.yMMMd(
+                                  locale,
+                                ).add_Hm().format(recordedAt),
                                 style: const TextStyle(
                                   color: QwColors.muted,
                                   fontWeight: FontWeight.w800,
@@ -606,12 +612,77 @@ class _HistoryTabState extends State<HistoryTab>
     Navigator.of(sheetContext).pop();
     final l10n = AppLocalizations.of(context);
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(deleted ? l10n.drinkDeleted : l10n.recordNotFound)),
+      SnackBar(
+        content: Text(deleted ? l10n.drinkDeleted : l10n.recordNotFound),
+      ),
     );
   }
 
   String _drinkLabel(BuildContext context, DrinkType type) {
     return AppLocalizations.of(context).drinkLabel(type);
+  }
+}
+
+class _EmptyHistoryChart extends StatelessWidget {
+  const _EmptyHistoryChart({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      key: const ValueKey('empty-history-chart'),
+      label: 'Empty history chart placeholder',
+      image: true,
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              QwColors.surfaceBlue.withValues(alpha: 0.7),
+              Colors.white.withValues(alpha: 0.92),
+            ],
+          ),
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Row(
+          children: [
+            const SizedBox(width: 12),
+            Container(
+              width: 86,
+              height: 86,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.78),
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.white),
+              ),
+              child: const Center(
+                child: QwAssetIcon(
+                  asset: QwAssets.historyAnalytics,
+                  label: '',
+                  size: 62,
+                ),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                message,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: QwColors.muted,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 15,
+                ),
+              ),
+            ),
+            const SizedBox(width: 14),
+          ],
+        ),
+      ),
+    );
   }
 }
 

@@ -43,13 +43,17 @@ class _HomeTabState extends State<HomeTab> {
   void _onChange() => setState(() {});
 
   Future<void> _quickAddOz(double oz) async {
-    await _store.addIntake(
-      drinkType: DrinkType.water,
-      volumeMl: VolumeFormat.mlFromOz(oz),
-    );
+    final volumeMl = VolumeFormat.mlFromOz(oz);
+    await _store.addIntake(drinkType: DrinkType.water, volumeMl: volumeMl);
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).recordLogged(oz))),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(
+              context,
+            ).recordLoggedVolume(VolumeFormat.display(volumeMl, _store.unit)),
+          ),
+        ),
       );
     }
   }
@@ -60,8 +64,9 @@ class _HomeTabState extends State<HomeTab> {
     final drank = _store.todayTotal();
     final progress = goal > 0 ? (drank / goal).clamp(0.0, 1.0) : 0.0;
     final pct = (progress * 100).round();
-    final drankOz = VolumeFormat.displayOzCompact(drank);
-    final goalOz = VolumeFormat.displayOzCompact(goal);
+    final drankAmount = VolumeFormat.displayCompact(drank, _store.unit);
+    final goalAmount = VolumeFormat.displayCompact(goal, _store.unit);
+    final unitLabel = VolumeFormat.unitLabel(_store.unit);
 
     return QwScreenShell(
       padding: EdgeInsets.zero,
@@ -73,7 +78,7 @@ class _HomeTabState extends State<HomeTab> {
               children: [
                 _HomeHeader(),
                 const SizedBox(height: 16),
-                _GoalPill(goalOz: goalOz),
+                _GoalPill(goalAmount: goalAmount, unitLabel: unitLabel),
                 const SizedBox(height: 14),
                 Wrap(
                   spacing: 10,
@@ -100,12 +105,17 @@ class _HomeTabState extends State<HomeTab> {
                 const SizedBox(height: 12),
                 _HydrationCard(
                   progress: progress,
-                  drankOz: drankOz,
-                  goalOz: goalOz,
+                  drankAmount: drankAmount,
+                  goalAmount: goalAmount,
+                  unitLabel: unitLabel,
                   onDrink: () => Modular.to.pushNamed('/drink/select'),
                 ),
                 const SizedBox(height: 16),
-                _QuickAddPanel(onTap: _quickAddOz),
+                _QuickAddPanel(
+                  onTap: _quickAddOz,
+                  unit: _store.unit,
+                  lastDrinkVolumeMl: _store.lastDrinkVolumeMl,
+                ),
                 const SizedBox(height: 18),
                 _RecentDrinks(records: _todayRecords(), unit: _store.unit),
               ],
@@ -135,14 +145,29 @@ class _HomeTabState extends State<HomeTab> {
 }
 
 class _QuickAddPanel extends StatelessWidget {
-  const _QuickAddPanel({required this.onTap});
+  const _QuickAddPanel({
+    required this.onTap,
+    required this.unit,
+    required this.lastDrinkVolumeMl,
+  });
 
   final Future<void> Function(double) onTap;
+  final VolumeUnit unit;
+  final int? lastDrinkVolumeMl;
 
   static const _amounts = [8.0, 12.0, 16.0, 20.0];
 
   @override
   Widget build(BuildContext context) {
+    final lastOz = lastDrinkVolumeMl == null
+        ? null
+        : VolumeFormat.ozFromMl(lastDrinkVolumeMl!);
+    final amounts = lastOz == null
+        ? _amounts
+        : [
+            lastOz,
+            ..._amounts.where((oz) => oz.round() != lastOz.round()).take(3),
+          ];
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
       decoration: BoxDecoration(
@@ -174,14 +199,19 @@ class _QuickAddPanel extends StatelessWidget {
           const SizedBox(height: 8),
           Row(
             children: [
-              for (final oz in _amounts)
+              for (var i = 0; i < amounts.length; i++)
                 Expanded(
                   child: Padding(
                     padding: EdgeInsets.only(
-                      left: oz == _amounts.first ? 0 : 4,
-                      right: oz == _amounts.last ? 0 : 4,
+                      left: i == 0 ? 0 : 4,
+                      right: i == amounts.length - 1 ? 0 : 4,
                     ),
-                    child: _QuickCupButton(oz: oz, onTap: onTap),
+                    child: _QuickCupButton(
+                      oz: amounts[i],
+                      unit: unit,
+                      onTap: onTap,
+                      isLast: lastOz != null && i == 0,
+                    ),
                   ),
                 ),
             ],
@@ -193,14 +223,22 @@ class _QuickAddPanel extends StatelessWidget {
 }
 
 class _QuickCupButton extends StatelessWidget {
-  const _QuickCupButton({required this.oz, required this.onTap});
+  const _QuickCupButton({
+    required this.oz,
+    required this.unit,
+    required this.onTap,
+    required this.isLast,
+  });
 
   final double oz;
+  final VolumeUnit unit;
   final Future<void> Function(double) onTap;
+  final bool isLast;
 
   @override
   Widget build(BuildContext context) {
-    final amount = oz.toStringAsFixed(0);
+    final volumeMl = VolumeFormat.mlFromOz(oz);
+    final amount = VolumeFormat.display(volumeMl, unit);
     return _PressableScale(
       onTap: () => onTap(oz),
       child: Container(
@@ -212,14 +250,24 @@ class _QuickCupButton extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            if (isLast)
+              const Text(
+                'Last',
+                style: TextStyle(
+                  color: QwColors.primary,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+            if (isLast) const SizedBox(height: 1),
             QwAssetIcon(
               asset: QwAssets.quickCupForOz(oz),
-              label: '$amount oz quick add cup',
+              label: '$amount quick add cup',
               size: 42,
             ),
             const SizedBox(height: 4),
             Text(
-              '$amount oz',
+              amount,
               style: const TextStyle(
                 color: QwColors.ink,
                 fontSize: 12,
@@ -291,9 +339,10 @@ class _HomeHeader extends StatelessWidget {
 }
 
 class _GoalPill extends StatelessWidget {
-  const _GoalPill({required this.goalOz});
+  const _GoalPill({required this.goalAmount, required this.unitLabel});
 
-  final String goalOz;
+  final String goalAmount;
+  final String unitLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -330,7 +379,7 @@ class _GoalPill extends StatelessWidget {
           ),
           const Spacer(),
           Text(
-            '$goalOz oz',
+            '$goalAmount $unitLabel',
             style: const TextStyle(
               color: QwColors.primary,
               fontSize: 15,
@@ -393,14 +442,16 @@ class _TodayTitleRow extends StatelessWidget {
 class _HydrationCard extends StatelessWidget {
   const _HydrationCard({
     required this.progress,
-    required this.drankOz,
-    required this.goalOz,
+    required this.drankAmount,
+    required this.goalAmount,
+    required this.unitLabel,
     required this.onDrink,
   });
 
   final double progress;
-  final String drankOz;
-  final String goalOz;
+  final String drankAmount;
+  final String goalAmount;
+  final String unitLabel;
   final VoidCallback onDrink;
 
   @override
@@ -435,7 +486,7 @@ class _HydrationCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '$drankOz / $goalOz oz',
+                  '$drankAmount / $goalAmount $unitLabel',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.82),
                     fontSize: 15,

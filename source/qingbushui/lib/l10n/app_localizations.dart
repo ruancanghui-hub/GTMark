@@ -11,13 +11,11 @@ class AppLocalizations {
 
   bool get isZh => locale == AppLocale.zh;
 
-  static const supportedLocales = [
-    Locale('zh'),
-    Locale('en'),
-  ];
+  static const supportedLocales = [Locale('zh'), Locale('en')];
 
   static AppLocalizations of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+    return Localizations.of<AppLocalizations>(context, AppLocalizations) ??
+        AppLocalizations(AppLocale.en);
   }
 
   static AppLocalizations? maybeOf(BuildContext context) {
@@ -48,9 +46,13 @@ class AppLocalizations {
   String get todaysDrinks => isZh ? '今日饮水' : "Today's drinks";
   String get noRecords => isZh ? '暂无记录' : 'No records';
   String recentCount(int n) => isZh ? '最近 $n 条' : '$n recent';
-  String get emptyTodayHint => isZh ? '点击 + 添加今天第一杯水' : 'Tap + to add your first cup today.';
-  String recordLogged(double oz) =>
-      isZh ? '已记录 ${oz.toStringAsFixed(1)} oz' : 'Logged ${oz.toStringAsFixed(1)} oz';
+  String get emptyTodayHint =>
+      isZh ? '点击 + 添加今天第一杯水' : 'Tap + to add your first cup today.';
+  String recordLogged(double oz) => isZh
+      ? '已记录 ${oz.toStringAsFixed(1)} oz'
+      : 'Logged ${oz.toStringAsFixed(1)} oz';
+  String recordLoggedVolume(String volume) =>
+      isZh ? '已记录 $volume' : 'Logged $volume';
   String outOfGoal(String drank, String goal) =>
       isZh ? '$drank / $goal oz' : '$drank out of ${goal}oz';
 
@@ -73,7 +75,8 @@ class AppLocalizations {
   String get gotIt => isZh ? '知道了' : 'Got it';
   String get amount => isZh ? '容量' : 'Amount';
   String get time => isZh ? '时间' : 'Time';
-  String get noDrinksToday => isZh ? '今天还没有饮水记录。' : 'No drinks logged yet today.';
+  String get noDrinksToday =>
+      isZh ? '今天还没有饮水记录。' : 'No drinks logged yet today.';
   String historyTotal(String total) => isZh ? '总计 $total' : 'Total $total';
 
   // Drink select
@@ -83,8 +86,9 @@ class AppLocalizations {
   String get tuneAmount => isZh ? '调节容量' : 'Tune amount';
   String get chooseYourSip => isZh ? '选择饮品' : 'Choose your sip';
   String get buildYourCup => isZh ? '打造你的杯子' : 'Build your cup';
-  String get pickDrinkHint =>
-      isZh ? '选择饮品，然后滑动调节精确容量。' : 'Pick a drink, then slide to tune the exact amount.';
+  String get pickDrinkHint => isZh
+      ? '选择饮品，然后滑动调节精确容量。'
+      : 'Pick a drink, then slide to tune the exact amount.';
   String choicesCount(int n) => isZh ? '$n 种选择' : '$n choices';
 
   // Drinks
@@ -177,7 +181,8 @@ class AppLocalizations {
   String get recalculateGoal => isZh ? '重新计算目标' : 'Recalculate Goal';
   String get language => isZh ? '语言' : 'Language';
   String get removeAds => isZh ? '去广告' : 'Remove Ads';
-  String get removeAdsNote => isZh ? '竞品有，本版跳过' : 'Competitor feature, skipped in this build';
+  String get removeAdsNote =>
+      isZh ? '竞品有，本版跳过' : 'Competitor feature, skipped in this build';
   String get sendFeedback => isZh ? '发送反馈' : 'Send feedback';
   String get feedbackHint => isZh ? '告诉我们你的想法…' : 'Tell us what you think…';
   String get feedbackEmpty => isZh ? '请先输入反馈内容' : 'Please enter feedback first';
@@ -206,13 +211,16 @@ class AppLocalizations {
   String get muteAtNight => isZh ? '夜间静音' : 'Mute at night';
   String muteUntil(String time) => isZh ? '静音至 $time' : 'Muted until $time';
   String get muteOff => isZh ? '已关闭' : 'Off';
-  String get whenEndDay => isZh ? '你通常几点结束一天？' : 'When do you usually end a day?';
-  String get reminderNote =>
-      isZh ? '使用标准本地通知，禁用全屏常亮提醒。' : 'Uses standard local notifications only — no full-screen wake alerts.';
+  String get whenEndDay =>
+      isZh ? '你通常几点结束一天？' : 'When do you usually end a day?';
+  String get reminderNote => isZh
+      ? '使用标准本地通知，禁用全屏常亮提醒。'
+      : 'Uses standard local notifications only — no full-screen wake alerts.';
   String get enableNotifications => isZh ? '开启通知权限' : 'Enable notifications';
   String get notificationsEnabled => isZh ? '通知已开启' : 'Notifications enabled';
   String get notificationsDisabled => isZh ? '通知已关闭' : 'Notifications disabled';
-  String get permissionNeeded => isZh ? '需要通知权限' : 'Notification permission needed';
+  String get permissionNeeded =>
+      isZh ? '需要通知权限' : 'Notification permission needed';
   String reminderStatus(bool enabled, bool permitted) {
     if (!permitted) return permissionNeeded;
     return enabled ? notificationsEnabled : notificationsDisabled;
@@ -234,6 +242,7 @@ class AppLocalizations {
     if (count == 1) return isZh ? '1 条每日提醒已就绪' : '1 daily reminder ready';
     return isZh ? '$count 条每日提醒已就绪' : '$count daily reminders ready';
   }
+
   String notificationTitle(String slot) {
     switch (slot) {
       case 'wakeUp':
@@ -255,6 +264,7 @@ class AppLocalizations {
   String get otherDrinks => isZh ? '其他饮品' : 'Other drinks';
   String get beautySkincare => isZh ? '美容护肤' : 'Beauty & Skincare';
   String get selfCare => isZh ? '自我关爱' : 'Self-care';
+  String get keyTakeaways => isZh ? '重点速览' : 'Key takeaways';
 
   String insightSectionTitle(InsightSection section) {
     switch (section) {
@@ -335,6 +345,281 @@ class AppLocalizations {
       ? '小而稳的补水习惯，胜过一天内的剧烈改变。坚持记录，作息变化时再调整目标。'
       : 'Small, steady hydration habits beat dramatic one-day changes. Keep logging and adjust your goal when your routine changes.';
 
+  InsightContent insightContent(InsightArticle article) {
+    switch (article) {
+      case InsightArticle.avoidMistakes:
+        return InsightContent(
+          summary: isZh
+              ? '很多补水问题不是喝得太少这么简单，而是集中在太晚、太急、太依赖含糖饮料。'
+              : 'Hydration problems often come from timing and beverage choices, not only from drinking too little.',
+          takeaways: isZh
+              ? ['分散到白天小口喝', '运动、炎热、饮酒后适当补充', '不要把含糖饮料当作主要水源']
+              : [
+                  'Sip steadily through the day',
+                  'Add fluid after heat, exercise, or alcohol',
+                  'Do not make sugary drinks your main fluid source',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '不要把水留到晚上' : 'Do not save it all for night',
+              body: isZh
+                  ? '晚上一次性补很多水容易影响睡眠，也不能弥补白天长时间缺水。更好的方式是把水放在看得见的位置，每隔一段时间小口喝。'
+                  : 'Large late-evening catch-up can interrupt sleep and does not replace a steady daytime rhythm. Keep water visible and sip at natural breaks.',
+            ),
+            InsightContentSection(
+              title: isZh ? '看清饮品类型' : 'Notice what counts',
+              body: isZh
+                  ? '茶、咖啡、牛奶、果汁都可以记录，但含糖饮料不适合作为主要补水方式。CDC 建议优先选择白水等更健康饮品。'
+                  : 'Tea, coffee, milk, and juice can be logged, but sugary drinks should not be the default. CDC guidance emphasizes water and healthier drink choices.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：CDC《Water and Healthier Drinks》、NHS 脱水建议。'
+              : 'Sources: CDC “Water and Healthier Drinks”; NHS dehydration advice.',
+        );
+      case InsightArticle.bestTimes:
+        return InsightContent(
+          summary: isZh
+              ? '没有神奇时间点，真正有用的是把喝水绑定到每天已经发生的场景。'
+              : 'There is no magic clock time; useful hydration is tied to repeatable moments in your day.',
+          takeaways: isZh
+              ? ['起床后先补一杯', '餐前少量饮水', '睡前放慢节奏']
+              : [
+                  'Start with water after waking',
+                  'Drink a little before meals',
+                  'Taper near bedtime',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '早晨：恢复节奏' : 'Morning: restart gently',
+              body: isZh
+                  ? '睡醒后先喝一点水，可以帮助你把补水任务提前开始。无需一次喝很多，关键是建立当天的第一步。'
+                  : 'Start with water after waking. It does not need to be a large amount; the value is starting the day’s rhythm early.',
+            ),
+            InsightContentSection(
+              title: isZh ? '白天：配合餐食和工作' : 'Daytime: pair with meals and work',
+              body: isZh
+                  ? '餐前、工作开始、下午休息都是容易坚持的节点。把提醒设在这些时间，比随机想起来更稳定。'
+                  : 'Before meals, the start of work blocks, and afternoon breaks are easy anchors. Timed reminders make this more reliable.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：Harvard Health 补水建议、Mayo Clinic 每日饮水说明。'
+              : 'Sources: Harvard Health hydration advice; Mayo Clinic daily water guidance.',
+        );
+      case InsightArticle.replaceBeverages:
+        return InsightContent(
+          summary: isZh
+              ? '替换饮品不需要一下子全戒，从每天替换一杯开始更容易坚持。'
+              : 'Replacing beverages works best as a small habit, not an all-or-nothing rule.',
+          takeaways: isZh
+              ? ['先替换一杯含糖饮料', '保留咖啡茶但如实记录', '让水变得更容易拿到']
+              : [
+                  'Swap one sugary drink first',
+                  'Keep coffee and tea honest in the log',
+                  'Make water easier to reach',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '从最高频的一杯开始' : 'Start with the easiest swap',
+              body: isZh
+                  ? '如果你每天都喝含糖饮料，先把其中一杯换成水。这个改变小，但长期会明显改变饮品结构。'
+                  : 'If you drink sugary beverages daily, replace one with water first. Small swaps can reshape the whole routine over time.',
+            ),
+            InsightContentSection(
+              title: isZh ? '不要制造负担' : 'Do not make it punitive',
+              body: isZh
+                  ? '咖啡和茶不必完全取消。重点是记录真实摄入，并让白水成为默认选择。'
+                  : 'Coffee and tea do not need to disappear. The goal is honest tracking and making plain water the easy default.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：CDC 健康饮品建议。'
+              : 'Source: CDC healthier drink guidance.',
+        );
+      case InsightArticle.skinBenefits:
+        return InsightContent(
+          summary: isZh
+              ? '饮水能支持身体正常功能和皮肤舒适度，但不能替代睡眠、防晒和护肤。'
+              : 'Hydration supports normal body function and skin comfort, but it does not replace sleep, sunscreen, or skincare.',
+          takeaways: isZh
+              ? ['稳定比猛喝更重要', '配合睡眠和防晒', '不要期待立刻“神奇变白”']
+              : [
+                  'Consistency beats spikes',
+                  'Pair with sleep and sun protection',
+                  'Avoid miracle-skin expectations',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '皮肤需要整体习惯' : 'Skin reflects the whole routine',
+              body: isZh
+                  ? '当身体缺水时，皮肤可能更容易干燥不适。规律喝水有帮助，但皮肤状态也受到睡眠、环境、清洁和防晒影响。'
+                  : 'When fluid intake is low, skin may feel less comfortable. Water helps, but skin also depends on sleep, environment, cleansing, and sun protection.',
+            ),
+            InsightContentSection(
+              title: isZh ? '避免过度承诺' : 'Keep claims realistic',
+              body: isZh
+                  ? '喝水不是治疗皮肤问题的方法。如果持续干燥、瘙痒或炎症明显，应寻求专业建议。'
+                  : 'Water is not a treatment for skin disease. Persistent dryness, itching, or inflammation deserves professional advice.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：Mayo Clinic 与 Harvard Health 关于饮水和健康习惯的建议。'
+              : 'Sources: Mayo Clinic and Harvard Health hydration guidance.',
+        );
+      case InsightArticle.wrinkleSchedule:
+        return InsightContent(
+          summary: isZh
+              ? '抗皱没有单一饮水表，但均匀补水能帮助你维持更稳定的日常状态。'
+              : 'There is no anti-wrinkle water schedule, but steady hydration supports a more stable routine.',
+          takeaways: isZh
+              ? ['早中晚分段', '晚间减少猛喝', '和防晒睡眠一起看']
+              : [
+                  'Spread intake across the day',
+                  'Avoid heavy late drinking',
+                  'Pair with sleep and sun protection',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '实用时间表' : 'A practical rhythm',
+              body: isZh
+                  ? '早晨一杯，午餐前后补充，下午工作间隙再喝，晚间放慢。这样的节奏比临睡前猛喝更舒服。'
+                  : 'Morning water, a midday refill, an afternoon reset, and a slower evening pace are easier on the body than a bedtime catch-up.',
+            ),
+            InsightContentSection(
+              title: isZh ? '皮肤护理不是只靠水' : 'Skincare is more than water',
+              body: isZh
+                  ? '皱纹与年龄、日晒、睡眠、遗传和护理习惯都有关。饮水应作为基础习惯，而不是单独解决方案。'
+                  : 'Wrinkles involve age, sun exposure, sleep, genetics, and skincare. Hydration is a foundation, not a standalone solution.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：Harvard Health、Mayo Clinic 健康生活建议。'
+              : 'Sources: Harvard Health and Mayo Clinic healthy-living guidance.',
+        );
+      case InsightArticle.glowingSkin:
+        return InsightContent(
+          summary: isZh
+              ? '好气色通常来自可持续生活方式，而不是某一天喝很多水。'
+              : 'A healthy glow usually comes from a sustainable routine, not one dramatic day of water intake.',
+          takeaways: isZh
+              ? ['记录一周观察规律', '保证睡眠和饮食', '运动后及时补充']
+              : [
+                  'Track for a week',
+                  'Protect sleep and meals',
+                  'Refill after exercise',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '用记录找规律' : 'Use tracking to see patterns',
+              body: isZh
+                  ? '连续记录一周，比单日感受更可靠。看看哪天皮肤更舒服、精神更稳，再回看饮水、睡眠和饮食。'
+                  : 'A week of tracking is more useful than a single day. Compare hydration, sleep, meals, and how you felt.',
+            ),
+            InsightContentSection(
+              title: isZh ? '补水只是底层习惯' : 'Hydration is a base habit',
+              body: isZh
+                  ? '把饮水、睡眠、规律饮食和皮肤防护放在一起，才更接近“好状态”的真实来源。'
+                  : 'Water, sleep, regular meals, and skin protection work together. That combination is closer to the real source of “glow.”',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：Harvard Health 健康习惯建议。'
+              : 'Source: Harvard Health healthy-habit guidance.',
+        );
+      case InsightArticle.sleepHydration:
+        return InsightContent(
+          summary: isZh
+              ? '睡眠和补水要平衡：白天喝够，晚上少打扰。'
+              : 'Sleep and hydration need balance: drink enough earlier and avoid disrupting the night.',
+          takeaways: isZh
+              ? ['白天完成大部分补水', '睡前放慢', '晨起口渴时回看晚餐和咖啡因']
+              : [
+                  'Do most drinking earlier',
+                  'Taper near bed',
+                  'Review salt, caffeine, and room heat if you wake thirsty',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '夜间起夜也是体验问题' : 'Night waking matters',
+              body: isZh
+                  ? '如果睡前喝太多导致频繁起夜，第二天状态会受影响。把提醒前移，晚间只小口补充。'
+                  : 'If late drinking causes bathroom trips, next-day energy suffers. Move reminders earlier and keep evening sips modest.',
+            ),
+            InsightContentSection(
+              title: isZh ? '晨起口渴的线索' : 'Clues behind morning thirst',
+              body: isZh
+                  ? '晨起很渴时，可检查前一晚是否吃得太咸、饮酒、咖啡因偏多或房间太热。'
+                  : 'Morning thirst can point to salty meals, alcohol, caffeine, or a warm room the night before.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：NHS 脱水建议、Harvard Health 补水建议。'
+              : 'Sources: NHS dehydration advice; Harvard Health hydration guidance.',
+        );
+      case InsightArticle.alcoholBalance:
+        return InsightContent(
+          summary: isZh
+              ? '饮酒日更需要记录真实情况：酒精可能增加体液流失，水不能抵消过量饮酒风险。'
+              : 'On drinking days, honest tracking matters: alcohol can increase fluid loss, and water does not cancel alcohol risk.',
+          takeaways: isZh
+              ? ['酒水之间穿插喝水', '别把酒算作补水目标', '第二天观察口渴和疲劳']
+              : [
+                  'Alternate with water',
+                  'Do not treat alcohol as hydration progress',
+                  'Watch next-day thirst and fatigue',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '记录是为了看清平衡' : 'Logging shows the balance',
+              body: isZh
+                  ? '饮酒时穿插喝水可以帮助你放慢节奏，但不要把酒精饮品当作完成补水目标。'
+                  : 'Water between alcoholic drinks can slow the pace, but alcoholic beverages should not be treated as hydration goal progress.',
+            ),
+            InsightContentSection(
+              title: isZh ? '第二天也要补回节奏' : 'Reset the next day',
+              body: isZh
+                  ? '如果第二天口渴、头痛或疲劳，先回到温和补水、规律吃饭和休息，而不是一次性猛喝。'
+                  : 'If the next day brings thirst, headache, or fatigue, return to gentle hydration, meals, and rest rather than a huge catch-up.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：NHS 脱水建议与公共健康饮酒常识。'
+              : 'Sources: NHS dehydration advice and public-health alcohol guidance.',
+        );
+      case InsightArticle.dailyRitual:
+        return InsightContent(
+          summary: isZh
+              ? '最容易坚持的补水习惯，通常不是靠意志力，而是绑定到已有动作。'
+              : 'The easiest hydration habit is attached to routines you already do.',
+          takeaways: isZh
+              ? ['起床、开工、午餐、下午休息、晚间放松', '每个节点少量即可', '用提醒修正漏掉的时段']
+              : [
+                  'Wake, work start, lunch, afternoon reset, evening wind-down',
+                  'Small amounts are enough',
+                  'Use reminders to patch missed windows',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '五个锚点' : 'Five anchors',
+              body: isZh
+                  ? '把喝水放到起床、开始工作、午餐、下午休息和晚间放松这五个场景中，每次少量，长期更稳。'
+                  : 'Attach water to waking, starting work, lunch, an afternoon break, and evening wind-down. Small repeated actions build the routine.',
+            ),
+            InsightContentSection(
+              title: isZh ? '用数据调整' : 'Adjust with data',
+              body: isZh
+                  ? '如果历史页显示某些天总是偏低，不要责备自己，直接把提醒时间放到最容易漏掉的时间段。'
+                  : 'If history shows recurring low days, do not blame yourself. Put reminders into the windows you usually miss.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：CDC 健康饮品建议、Harvard Health 补水建议。'
+              : 'Sources: CDC healthier drink guidance; Harvard Health hydration advice.',
+        );
+    }
+  }
+
   // Misc
   String get ok => isZh ? '确定' : 'OK';
   String get cancel => isZh ? '取消' : 'Cancel';
@@ -348,8 +633,9 @@ class AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const AppLocalizationsDelegate();
 
   @override
-  bool isSupported(Locale locale) =>
-      AppLocalizations.supportedLocales.any((l) => l.languageCode == locale.languageCode);
+  bool isSupported(Locale locale) => AppLocalizations.supportedLocales.any(
+    (l) => l.languageCode == locale.languageCode,
+  );
 
   @override
   Future<AppLocalizations> load(Locale locale) async {

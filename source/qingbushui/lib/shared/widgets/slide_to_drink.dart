@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../app/qing_theme.dart';
+import '../../core/hydration/models.dart';
+import '../../core/hydration/volume_format.dart';
 import '../../l10n/app_localizations.dart';
 
 class SlideToDrink extends StatefulWidget {
@@ -11,12 +13,14 @@ class SlideToDrink extends StatefulWidget {
     required this.oz,
     required this.minOz,
     required this.maxOz,
+    this.unit = VolumeUnit.oz,
     required this.onChanged,
   });
 
   final double oz;
   final double minOz;
   final double maxOz;
+  final VolumeUnit unit;
   final ValueChanged<double> onChanged;
 
   @override
@@ -87,6 +91,7 @@ class _SlideToDrinkState extends State<SlideToDrink> {
                         value: tick,
                         minOz: widget.minOz,
                         maxOz: widget.maxOz,
+                        unit: widget.unit,
                         height: height,
                       ),
                     Positioned(
@@ -98,7 +103,10 @@ class _SlideToDrinkState extends State<SlideToDrink> {
                         container: true,
                         explicitChildNodes: false,
                         slider: true,
-                        value: '${widget.oz.round()} oz',
+                        value: VolumeFormat.display(
+                          VolumeFormat.mlFromOz(widget.oz),
+                          widget.unit,
+                        ),
                         child: Container(
                           key: const ValueKey('amount-ruler-handle'),
                           height: 44,
@@ -118,17 +126,30 @@ class _SlideToDrinkState extends State<SlideToDrink> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(
-                                Icons.unfold_more_rounded,
-                                color: Colors.white,
-                                size: 22,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                '${widget.oz.round()}',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w900,
+                              Flexible(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(
+                                        Icons.unfold_more_rounded,
+                                        color: Colors.white,
+                                        size: 20,
+                                      ),
+                                      const SizedBox(width: 3),
+                                      Text(
+                                        VolumeFormat.displayCompact(
+                                          VolumeFormat.mlFromOz(widget.oz),
+                                          widget.unit,
+                                        ),
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ],
@@ -152,19 +173,28 @@ class _TickLabel extends StatelessWidget {
     required this.value,
     required this.minOz,
     required this.maxOz,
+    required this.unit,
     required this.height,
   });
 
   final double value;
   final double minOz;
   final double maxOz;
+  final VolumeUnit unit;
   final double height;
 
   @override
   Widget build(BuildContext context) {
     final fill = ((value - minOz) / (maxOz - minOz)).clamp(0.0, 1.0);
     final top = (height * (1 - fill) - 9).clamp(0.0, height - 18);
-    final label = value == minOz ? '${value.round()} oz' : '${value.round()}';
+    final label = unit == VolumeUnit.oz
+        ? (value == minOz ? '${value.round()} oz' : '${value.round()}')
+        : (value == minOz
+              ? VolumeFormat.display(VolumeFormat.mlFromOz(value), unit)
+              : VolumeFormat.displayCompact(
+                  VolumeFormat.mlFromOz(value),
+                  unit,
+                ));
 
     return Positioned(
       right: 0,
