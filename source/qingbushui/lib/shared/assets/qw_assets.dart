@@ -1,4 +1,5 @@
 import '../../core/hydration/models.dart';
+import '../../l10n/insight_articles.dart';
 
 class QwAssets {
   const QwAssets._();
@@ -42,6 +43,24 @@ class QwAssets {
       'assets/qw_crystal/generated_icons/insight_skin_hydration.png';
   static const insightSelfCare =
       'assets/qw_crystal/generated_icons/insight_self_care.png';
+  static const insightAvoidMistakes =
+      'assets/qw_crystal/insight_covers/avoid_mistakes.png';
+  static const insightBestTimes =
+      'assets/qw_crystal/insight_covers/best_times.png';
+  static const insightReplaceBeverages =
+      'assets/qw_crystal/insight_covers/replace_beverages.png';
+  static const insightSkinBenefits =
+      'assets/qw_crystal/insight_covers/skin_benefits.png';
+  static const insightWrinkleSchedule =
+      'assets/qw_crystal/insight_covers/wrinkle_schedule.png';
+  static const insightGlowingSkin =
+      'assets/qw_crystal/insight_covers/glowing_skin.png';
+  static const insightSleepHydration =
+      'assets/qw_crystal/insight_covers/sleep_hydration.png';
+  static const insightAlcoholBalance =
+      'assets/qw_crystal/insight_covers/alcohol_balance.png';
+  static const insightDailyRitual =
+      'assets/qw_crystal/insight_covers/daily_ritual.png';
 
   static const homeHeroBottle =
       'assets/qw_crystal/generated_icons/home_hero_bottle.png';
@@ -101,6 +120,29 @@ class QwAssets {
       case DrinkType.custom:
       case DrinkType.water:
         return drinkWaterGlass;
+    }
+  }
+
+  static String insightCoverFor(InsightArticle article) {
+    switch (article) {
+      case InsightArticle.avoidMistakes:
+        return insightAvoidMistakes;
+      case InsightArticle.bestTimes:
+        return insightBestTimes;
+      case InsightArticle.replaceBeverages:
+        return insightReplaceBeverages;
+      case InsightArticle.skinBenefits:
+        return insightSkinBenefits;
+      case InsightArticle.wrinkleSchedule:
+        return insightWrinkleSchedule;
+      case InsightArticle.glowingSkin:
+        return insightGlowingSkin;
+      case InsightArticle.sleepHydration:
+        return insightSleepHydration;
+      case InsightArticle.alcoholBalance:
+        return insightAlcoholBalance;
+      case InsightArticle.dailyRitual:
+        return insightDailyRitual;
     }
   }
 }

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app/qing_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/insight_articles.dart';
-import '../../shared/widgets/qw_asset_icon.dart';
+import '../../shared/assets/qw_assets.dart';
 import '../../shared/widgets/qw_screen_shell.dart';
 
 class InsightDetailPage extends StatelessWidget {
@@ -23,6 +23,7 @@ class InsightDetailPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final title = l10n.insightArticleTitle(article);
     final content = l10n.insightContent(article);
+    final coverAsset = QwAssets.insightCoverFor(article);
 
     return Scaffold(
       body: QwScreenShell(
@@ -34,7 +35,7 @@ class InsightDetailPage extends StatelessWidget {
                 title: title,
                 sectionTitle: sectionTitle,
                 summary: content.summary,
-                asset: asset,
+                asset: coverAsset,
                 onBack: () => Navigator.of(context).pop(),
               ),
             ),
@@ -81,9 +82,8 @@ class _InsightCover extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
       decoration: BoxDecoration(
-        gradient: QwGradients.card,
+        color: Colors.white.withValues(alpha: 0.94),
         borderRadius: BorderRadius.circular(32),
         boxShadow: [
           BoxShadow(
@@ -93,66 +93,105 @@ class _InsightCover extends StatelessWidget {
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
         children: [
-          Row(
-            children: [
-              Material(
-                color: Colors.white.withValues(alpha: 0.28),
-                shape: const CircleBorder(),
-                child: IconButton(
-                  onPressed: onBack,
-                  icon: const Icon(
-                    Icons.arrow_back_ios_new_rounded,
-                    color: Colors.white,
-                    size: 18,
-                  ),
-                ),
-              ),
-              const Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 7,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.22),
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  sectionTitle,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 12,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Center(
-            child: QwAssetIcon(asset: asset, label: title, size: 156),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 28,
-              height: 1.08,
-              fontWeight: FontWeight.w900,
+          AspectRatio(
+            aspectRatio: 16 / 9,
+            child: Image.asset(
+              asset,
+              fit: BoxFit.cover,
+              filterQuality: FilterQuality.high,
             ),
           ),
-          const SizedBox(height: 10),
-          Text(
-            summary,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.84),
-              fontSize: 14,
-              height: 1.45,
-              fontWeight: FontWeight.w700,
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.18),
+                    Colors.black.withValues(alpha: 0.1),
+                    QwColors.primaryDeep.withValues(alpha: 0.7),
+                  ],
+                  stops: const [0, 0.45, 1],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 16,
+            right: 16,
+            top: 14,
+            child: Row(
+              children: [
+                Material(
+                  color: Colors.white.withValues(alpha: 0.28),
+                  shape: const CircleBorder(),
+                  child: IconButton(
+                    onPressed: onBack,
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                  ),
+                ),
+                const Spacer(),
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 7,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.24),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.32),
+                    ),
+                  ),
+                  child: Text(
+                    sectionTitle,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: 18,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 27,
+                    height: 1.08,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  summary,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.88),
+                    fontSize: 13,
+                    height: 1.42,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

@@ -22,13 +22,55 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Qing Water'), findsOneWidget);
-    expect(find.text('Daily Goal'), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-title-nav')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('home-water-progress-area')),
+      findsOneWidget,
+    );
+    expect(find.text('Daily Goal'), findsNothing);
     expect(find.text('Today'), findsWidgets);
     expect(find.text('Quick add'), findsOneWidget);
     expect(find.text('8 oz'), findsOneWidget);
     expect(find.text('20 oz'), findsOneWidget);
     expect(find.text('+ Drink'), findsOneWidget);
     expect(find.byType(Image), findsWidgets);
+  });
+
+  testWidgets('Today hero uses water fill progress instead of goal controls', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    SharedPreferences.setMockInitialValues({});
+    await HydrationStore.init();
+    await HydrationStore.of().saveProfile(
+      const UserProfile(
+        weightKg: 60,
+        activityLevel: ActivityLevel.medium,
+        dailyGoalMl: 1000,
+        onboardingDone: true,
+      ),
+    );
+    await HydrationStore.of().addIntake(
+      drinkType: DrinkType.water,
+      volumeMl: 500,
+      at: DateTime.now(),
+    );
+
+    await pumpL10nApp(tester, Scaffold(body: HomeTab(onNavTap: (_) {})));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('home-title-nav')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('home-water-progress-area')),
+      findsOneWidget,
+    );
+    expect(find.text('50%'), findsWidgets);
+    expect(find.text('Goal'), findsNothing);
+    expect(find.text('Reminder'), findsNothing);
   });
 
   testWidgets('Today dashboard shows recent intake records', (tester) async {

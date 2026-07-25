@@ -23,6 +23,8 @@ dependencies:
   flutter_local_notifications: ^22.0.1
   timezone: ^0.11.1
   flutter_timezone: ^5.1.0
+  google_mobile_ads: ^9.0.0
+  flutter_markdown: ^0.7.7+1
 
 dev_dependencies:
   flutter_test:
@@ -32,6 +34,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/legal/
     - assets/qw_crystal/generated_icons/
     - assets/qw_crystal/generated_sources/
+    - assets/qw_crystal/insight_covers/
     - assets/qw_crystal/source/

@@ -11,7 +11,7 @@ import '../../core/hydration/volume_format.dart';
 import '../../core/reminders/reminder_notifications.dart';
 import '../../shared/assets/qw_assets.dart';
 import '../../shared/widgets/qw_asset_icon.dart';
-import '../../shared/widgets/qw_bottom_nav.dart';
+import '../../shared/widgets/qw_main_tab_layout.dart';
 import '../../shared/widgets/qw_screen_shell.dart';
 
 class MeTab extends StatefulWidget {
@@ -48,74 +48,83 @@ class _MeTabState extends State<MeTab> {
     return Scaffold(
       body: QwScreenShell(
         padding: EdgeInsets.zero,
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  l10n.me,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
+        child: QwMainTabLayout(
+          navIndex: 3,
+          onNavTap: widget.onNavTap,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    l10n.me,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w900,
+                    ),
                   ),
                 ),
               ),
-            ),
-            Expanded(
-              child: ListView(
-                children: [
-                  _tile(QwAssets.settingFeedback, l10n.feedback, _openFeedback),
-                  _tile(
-                    QwAssets.settingUnit,
-                    l10n.unit,
-                    _toggleUnit,
-                    subtitle: Text(_store.unit == VolumeUnit.oz ? 'oz' : 'ml'),
-                  ),
-                  _tile(
-                    QwAssets.settingRecalculate,
-                    l10n.language,
-                    _toggleLanguage,
-                    subtitle: Text(l10n.localeDisplayName),
-                  ),
-                  _tile(
-                    QwAssets.settingRecalculate,
-                    l10n.personalDetails,
-                    _editProfile,
-                    subtitle: Text(_profileSubtitle(context)),
-                  ),
-                  _tile(
-                    QwAssets.settingDailyGoal,
-                    l10n.dailyGoal,
-                    _editDailyGoal,
-                    subtitle: Text(VolumeFormat.display(goal, _store.unit)),
-                  ),
-                  _tile(
-                    QwAssets.settingReminder,
-                    l10n.reminders,
-                    () => Modular.to.pushNamed('/reminders/'),
-                  ),
-                  _tile(
-                    QwAssets.settingMuteNight,
-                    l10n.muteAtNight,
-                    () => Modular.to.pushNamed('/reminders/mute'),
-                  ),
-                  _tile(
-                    QwAssets.settingRecalculate,
-                    l10n.recalculateGoal,
-                    _recalculateGoal,
-                  ),
-                ],
+              Expanded(
+                child: ListView(
+                  children: [
+                    _tile(QwAssets.settingFeedback, l10n.feedback, _openFeedback),
+                    _tile(
+                      QwAssets.settingUnit,
+                      l10n.unit,
+                      _toggleUnit,
+                      subtitle: Text(_store.unit == VolumeUnit.oz ? 'oz' : 'ml'),
+                    ),
+                    _tile(
+                      QwAssets.settingRecalculate,
+                      l10n.language,
+                      _toggleLanguage,
+                      subtitle: Text(l10n.localeDisplayName),
+                    ),
+                    _tile(
+                      QwAssets.settingRecalculate,
+                      l10n.personalDetails,
+                      _editProfile,
+                      subtitle: Text(_profileSubtitle(context)),
+                    ),
+                    _tile(
+                      QwAssets.settingDailyGoal,
+                      l10n.dailyGoal,
+                      _editDailyGoal,
+                      subtitle: Text(VolumeFormat.display(goal, _store.unit)),
+                    ),
+                    _tile(
+                      QwAssets.settingReminder,
+                      l10n.reminders,
+                      () => Modular.to.pushNamed('/reminders/'),
+                    ),
+                    _tile(
+                      QwAssets.settingMuteNight,
+                      l10n.muteAtNight,
+                      () => Modular.to.pushNamed('/reminders/mute'),
+                    ),
+                    _tile(
+                      QwAssets.settingRecalculate,
+                      l10n.privacyPolicy,
+                      () => Modular.to.pushNamed('/legal/'),
+                    ),
+                    _tile(
+                      QwAssets.settingRecalculate,
+                      l10n.termsOfService,
+                      () => Modular.to.pushNamed('/legal/terms'),
+                    ),
+                    _tile(
+                      QwAssets.settingRecalculate,
+                      l10n.recalculateGoal,
+                      _recalculateGoal,
+                    ),
+                  ],
+                ),
               ),
-            ),
-            QwBottomNav(
-              index: 3,
-              onTap: widget.onNavTap,
-              onAdd: () => Modular.to.pushNamed('/drink/select'),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

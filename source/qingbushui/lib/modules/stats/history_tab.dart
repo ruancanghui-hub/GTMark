@@ -1,6 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_modular/flutter_modular.dart';
 import 'package:intl/intl.dart';
 import '../../app/qing_theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -9,7 +8,7 @@ import '../../core/hydration/models.dart';
 import '../../core/hydration/volume_format.dart';
 import '../../shared/assets/qw_assets.dart';
 import '../../shared/widgets/qw_asset_icon.dart';
-import '../../shared/widgets/qw_bottom_nav.dart';
+import '../../shared/widgets/qw_main_tab_layout.dart';
 import '../../shared/widgets/qw_screen_shell.dart';
 
 class HistoryTab extends StatefulWidget {
@@ -68,58 +67,57 @@ class _HistoryTabState extends State<HistoryTab>
 
     return QwScreenShell(
       padding: EdgeInsets.zero,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 8),
-          TabBar(
-            controller: _tab,
-            indicatorColor: Colors.white,
-            indicatorWeight: 3,
-            labelColor: Colors.white,
-            unselectedLabelColor: Colors.white60,
-            tabs: [
-              Tab(text: AppLocalizations.of(context).tabDay),
-              Tab(text: AppLocalizations.of(context).tabWeek),
-              Tab(text: AppLocalizations.of(context).tabMonth),
-            ],
-          ),
-          _HistoryHero(
-            average: VolumeFormat.display(avgMl, _store.unit),
-            total: VolumeFormat.display(totalMl, _store.unit),
-          ),
-          SizedBox(
-            height: 190,
-            child: Container(
-              margin: const EdgeInsets.fromLTRB(20, 12, 20, 6),
-              padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.9),
-                borderRadius: BorderRadius.circular(28),
-                boxShadow: [
-                  BoxShadow(
-                    color: QwColors.primaryDeep.withValues(alpha: 0.08),
-                    blurRadius: 18,
-                    offset: const Offset(0, 10),
-                  ),
-                ],
-              ),
-              child: totals.every((total) => total == 0)
-                  ? _EmptyHistoryChart(
-                      message: AppLocalizations.of(context).noHistoryRecords,
-                    )
-                  : _tab.index == 2
-                  ? _lineChart(totals, goalOz)
-                  : _barChart(totals, goal),
+      child: QwMainTabLayout(
+        navIndex: 1,
+        onNavTap: widget.onNavTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 8),
+            TabBar(
+              controller: _tab,
+              indicatorColor: Colors.white,
+              indicatorWeight: 3,
+              labelColor: Colors.white,
+              unselectedLabelColor: Colors.white60,
+              tabs: [
+                Tab(text: AppLocalizations.of(context).tabDay),
+                Tab(text: AppLocalizations.of(context).tabWeek),
+                Tab(text: AppLocalizations.of(context).tabMonth),
+              ],
             ),
-          ),
-          Expanded(child: _historyList()),
-          QwBottomNav(
-            index: 1,
-            onTap: widget.onNavTap,
-            onAdd: () => Modular.to.pushNamed('/drink/select'),
-          ),
-        ],
+            _HistoryHero(
+              average: VolumeFormat.display(avgMl, _store.unit),
+              total: VolumeFormat.display(totalMl, _store.unit),
+            ),
+            SizedBox(
+              height: 190,
+              child: Container(
+                margin: const EdgeInsets.fromLTRB(20, 12, 20, 6),
+                padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.9),
+                  borderRadius: BorderRadius.circular(28),
+                  boxShadow: [
+                    BoxShadow(
+                      color: QwColors.primaryDeep.withValues(alpha: 0.08),
+                      blurRadius: 18,
+                      offset: const Offset(0, 10),
+                    ),
+                  ],
+                ),
+                child: totals.every((total) => total == 0)
+                    ? _EmptyHistoryChart(
+                        message: AppLocalizations.of(context).noHistoryRecords,
+                      )
+                    : _tab.index == 2
+                    ? _lineChart(totals, goalOz)
+                    : _barChart(totals, goal),
+              ),
+            ),
+            Expanded(child: _historyList()),
+          ],
+        ),
       ),
     );
   }

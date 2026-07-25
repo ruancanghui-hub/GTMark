@@ -176,6 +176,11 @@ class AppLocalizations {
   // Me
   String get me => isZh ? '我的' : 'Me';
   String get feedback => isZh ? '反馈' : 'Feedback';
+  String get privacyPolicy => isZh ? '隐私政策' : 'Privacy Policy';
+  String get termsOfService => isZh ? '用户协议' : 'Terms of Service';
+  String get legalMdLoadError =>
+      isZh ? '无法加载文档，请稍后重试。' : 'Could not load document. Please try again.';
+  String get lastDrink => isZh ? '上次' : 'Last';
   String get unit => isZh ? '单位' : 'Unit';
   String get personalDetails => isZh ? '个人资料' : 'Personal Details';
   String get recalculateGoal => isZh ? '重新计算目标' : 'Recalculate Goal';

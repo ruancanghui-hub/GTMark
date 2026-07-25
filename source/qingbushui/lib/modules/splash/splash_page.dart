@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 import '../../app/qing_theme.dart';
+import '../../core/ads/app_open_ad_manager.dart';
 import '../../core/hydration/hydration_store.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/visuals/qw_water_bottle_hero.dart';
@@ -21,14 +24,35 @@ class _SplashPageState extends State<SplashPage> {
   void initState() {
     super.initState();
     if (!widget.redirectOnReady) return;
-    Future.delayed(const Duration(milliseconds: 600), () {
-      final store = HydrationStore.of();
-      if (store.profile?.onboardingDone == true) {
-        Modular.to.navigate('/main/');
-      } else {
-        Modular.to.navigate('/onboarding/');
-      }
-    });
+    unawaited(_boot());
+  }
+
+  Future<void> _boot() async {
+    AppOpenAdManager.instance.loadAd();
+
+    final minSplash = Future<void>.delayed(const Duration(milliseconds: 800));
+    final deadline = DateTime.now().add(const Duration(milliseconds: 1500));
+
+    while (!AppOpenAdManager.instance.isAdAvailable &&
+        DateTime.now().isBefore(deadline)) {
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+    }
+
+    await minSplash;
+
+    if (!mounted) return;
+    await AppOpenAdManager.instance.showColdStartAdIfAvailable();
+    if (!mounted) return;
+    _goNext();
+  }
+
+  void _goNext() {
+    final store = HydrationStore.of();
+    if (store.profile?.onboardingDone == true) {
+      Modular.to.navigate('/main/');
+    } else {
+      Modular.to.navigate('/onboarding/');
+    }
   }
 
   @override
