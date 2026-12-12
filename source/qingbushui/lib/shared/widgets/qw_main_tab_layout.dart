@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
-import 'qw_banner_ad.dart';
 import 'qw_bottom_nav.dart';
 
-/// Main tab shell: content + banner ad + bottom navigation.
+/// Main tab shell: content + bottom navigation (no ads).
 class QwMainTabLayout extends StatelessWidget {
   const QwMainTabLayout({
     super.key,
@@ -22,7 +21,6 @@ class QwMainTabLayout extends StatelessWidget {
     return Column(
       children: [
         Expanded(child: child),
-        const QwBannerAd(),
         QwBottomNav(
           index: navIndex,
           onTap: onNavTap,

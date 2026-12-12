@@ -352,7 +352,6 @@ class _ReminderSettingsPageState extends State<ReminderSettingsPage> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.92),
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
@@ -362,7 +361,12 @@ class _ReminderSettingsPageState extends State<ReminderSettingsPage> {
           ),
         ],
       ),
-      child: child,
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(24),
+        clipBehavior: Clip.antiAlias,
+        child: child,
+      ),
     );
   }
 }

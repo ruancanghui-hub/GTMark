@@ -24,7 +24,7 @@ void main() {
     expect(find.text('Qing Water'), findsOneWidget);
     expect(find.byKey(const ValueKey('home-title-nav')), findsOneWidget);
     expect(
-      find.byKey(const ValueKey('home-water-progress-area')),
+      find.byKey(const ValueKey('home-character-fill')),
       findsOneWidget,
     );
     expect(find.text('Daily Goal'), findsNothing);
@@ -65,12 +65,12 @@ void main() {
 
     expect(find.byKey(const ValueKey('home-title-nav')), findsOneWidget);
     expect(
-      find.byKey(const ValueKey('home-water-progress-area')),
+      find.byKey(const ValueKey('home-character-fill')),
       findsOneWidget,
     );
     expect(find.text('50%'), findsWidgets);
     expect(find.text('Goal'), findsNothing);
-    expect(find.text('Reminder'), findsNothing);
+    expect(find.byKey(const ValueKey('home-settings-button')), findsOneWidget);
   });
 
   testWidgets('Today dashboard shows recent intake records', (tester) async {

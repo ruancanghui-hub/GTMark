@@ -86,6 +86,16 @@ class _HistoryTabState extends State<HistoryTab>
                 Tab(text: AppLocalizations.of(context).tabMonth),
               ],
             ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+              child: _StreakBanner(
+                days: _store.stats.streakDays(
+                  _store.records,
+                  goal,
+                  DateTime.now(),
+                ),
+              ),
+            ),
             _HistoryHero(
               average: VolumeFormat.display(avgMl, _store.unit),
               total: VolumeFormat.display(totalMl, _store.unit),
@@ -679,6 +689,48 @@ class _EmptyHistoryChart extends StatelessWidget {
             const SizedBox(width: 14),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _StreakBanner extends StatelessWidget {
+  const _StreakBanner({required this.days});
+
+  final int days;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      key: const ValueKey('progress-streak-banner'),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.local_fire_department_rounded,
+              color: Color(0xFFFF8A65)),
+          const SizedBox(width: 8),
+          Text(
+            l10n.streakLabel,
+            style: const TextStyle(
+              color: QwColors.ink,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const Spacer(),
+          Text(
+            l10n.streakDays(days),
+            style: const TextStyle(
+              color: QwColors.primary,
+              fontWeight: FontWeight.w900,
+              fontSize: 16,
+            ),
+          ),
+        ],
       ),
     );
   }

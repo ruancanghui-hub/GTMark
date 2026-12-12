@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:intl/intl.dart';
@@ -10,11 +8,13 @@ import '../../core/hydration/hydration_store.dart';
 import '../../core/hydration/models.dart';
 import '../../core/hydration/volume_format.dart';
 import '../../shared/assets/qw_assets.dart';
-import '../../shared/visuals/qw_water_bottle_hero.dart';
+import '../../shared/visuals/qw_character_fill.dart';
 import '../../shared/widgets/qw_asset_icon.dart';
 import '../../shared/widgets/qw_main_tab_layout.dart';
 import '../../shared/widgets/qw_screen_shell.dart';
 import '../../shared/widgets/water_progress_ring.dart';
+import '../challenges/challenges_sheet.dart';
+import '../characters/collection_sheet.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key, required this.onNavTap});
@@ -27,6 +27,7 @@ class HomeTab extends StatefulWidget {
 
 class _HomeTabState extends State<HomeTab> {
   late final HydrationStore _store;
+  bool _recapScheduled = false;
 
   @override
   void initState() {
@@ -42,6 +43,45 @@ class _HomeTabState extends State<HomeTab> {
   }
 
   void _onChange() => setState(() {});
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_recapScheduled) return;
+    _recapScheduled = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowDayRecap());
+  }
+
+  Future<void> _maybeShowDayRecap() async {
+    if (!mounted) return;
+    final dayKey = DateTime.now().toIso8601String().substring(0, 10);
+    final goal = _store.profile?.dailyGoalMl ?? VolumeFormat.mlFromOz(60);
+    final drank = _store.todayTotal();
+    final pct = goal > 0 ? ((drank / goal) * 100).round().clamp(0, 999) : 0;
+    // P0: celebrate when daily goal is met (avoid interrupting empty / partial days).
+    if (pct < 100) return;
+    if (_store.hasShownDayRecap(dayKey)) return;
+    if (!mounted) return;
+    await _store.markDayRecapShown(dayKey);
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
+    await showDialog<void>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+          title: Text(l10n.dayRecapTitle),
+          content: Text(l10n.dayRecapBody(pct.clamp(0, 100))),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.gotIt),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   Future<void> _quickAddOz(double oz) async {
     final volumeMl = VolumeFormat.mlFromOz(oz);
@@ -78,9 +118,11 @@ class _HomeTabState extends State<HomeTab> {
           padding: const EdgeInsets.fromLTRB(22, 10, 22, 20),
           children: [
             const _HomeHeader(),
-            const SizedBox(height: 14),
-            _WaterProgressHeroArea(progress: progress, percent: pct),
-            const SizedBox(height: 18),
+            const SizedBox(height: 10),
+            _HomeActionRow(progress: progress),
+            const SizedBox(height: 8),
+            QwCharacterFill(progress: progress, percent: pct),
+            const SizedBox(height: 12),
             _TodayTitleRow(percent: pct),
             const SizedBox(height: 12),
             _HydrationCard(
@@ -255,144 +297,12 @@ class _QuickCupButton extends StatelessWidget {
   }
 }
 
-class _WaterProgressHeroArea extends StatelessWidget {
-  const _WaterProgressHeroArea({required this.progress, required this.percent});
-
-  final double progress;
-  final int percent;
-
-  @override
-  Widget build(BuildContext context) {
-    final clippedProgress = progress.clamp(0.0, 1.0);
-    return Semantics(
-      label: 'Today water progress $percent%',
-      child: TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: clippedProgress),
-        duration: const Duration(milliseconds: 900),
-        curve: Curves.easeOutCubic,
-        builder: (context, value, _) {
-          return Container(
-            key: const ValueKey('home-water-progress-area'),
-            height: 320,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(36),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.28)),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.white.withValues(alpha: 0.04),
-                          Colors.white.withValues(alpha: 0.22),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned.fill(
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: FractionallySizedBox(
-                      heightFactor: value,
-                      widthFactor: 1,
-                      alignment: Alignment.bottomCenter,
-                      child: ClipPath(
-                        clipper: _WaveClipper(progress: value),
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                QwColors.aqua.withValues(alpha: 0.42),
-                                QwColors.primary.withValues(alpha: 0.58),
-                                QwColors.primaryDeep.withValues(alpha: 0.64),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 28,
-                  top: 68 + (1 - value) * 18,
-                  child: _FloatingBubble(size: 16, opacity: 0.54),
-                ),
-                Positioned(
-                  right: 46,
-                  top: 168 - value * 26,
-                  child: _FloatingBubble(size: 13, opacity: 0.5),
-                ),
-                Positioned(
-                  right: 82,
-                  bottom: 72 + value * 34,
-                  child: _FloatingBubble(size: 9, opacity: 0.38),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(0, 20, 0, 20),
-                  child: Column(
-                    children: [
-                      const Spacer(),
-                      Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          QwWaterBottleHero(
-                            progress: value,
-                            size: 230,
-                            showFace: false,
-                          ),
-                          Positioned(
-                            bottom: 6,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 18,
-                                vertical: 7,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.28),
-                                borderRadius: BorderRadius.circular(999),
-                                border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.36),
-                                ),
-                              ),
-                              child: Text(
-                                '$percent%',
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const Spacer(),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
-}
-
 class _HomeHeader extends StatelessWidget {
   const _HomeHeader();
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Row(
       key: const ValueKey('home-title-nav'),
       children: [
@@ -415,38 +325,54 @@ class _HomeHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        Text(
-          AppLocalizations.of(context).appTitle,
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 23,
-            fontWeight: FontWeight.w900,
+        Expanded(
+          child: Text(
+            l10n.appTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 23,
+              fontWeight: FontWeight.w900,
+            ),
           ),
         ),
-        const Spacer(),
-        Material(
-          color: Colors.transparent,
-          child: InkWell(
-            key: const ValueKey('home-reminder-button'),
-            onTap: () => Modular.to.pushNamed('/reminders/'),
-            customBorder: const CircleBorder(),
-            child: Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.28),
-                shape: BoxShape.circle,
-                border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(7),
-                child: QwAssetIcon(
-                  asset: QwAssets.settingReminder,
-                  label: AppLocalizations.of(context).reminder,
-                  size: 28,
-                ),
-              ),
-            ),
+        _HeaderIconButton(
+          keyName: 'home-settings-button',
+          icon: Icons.settings_rounded,
+          label: l10n.me,
+          onTap: () => Modular.to.pushNamed('/settings/'),
+        ),
+      ],
+    );
+  }
+}
+
+class _HomeActionRow extends StatelessWidget {
+  const _HomeActionRow({required this.progress});
+
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Row(
+      children: [
+        Expanded(
+          child: _ActionChip(
+            keyName: 'home-challenges-button',
+            icon: Icons.flag_rounded,
+            label: l10n.challengesTitle,
+            onTap: () => showChallengesSheet(context),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _ActionChip(
+            keyName: 'home-collection-button',
+            icon: Icons.water_drop_rounded,
+            label: l10n.collectionTitle,
+            onTap: () => showCollectionSheet(context, heroProgress: progress),
           ),
         ),
       ],
@@ -454,58 +380,104 @@ class _HomeHeader extends StatelessWidget {
   }
 }
 
-class _FloatingBubble extends StatelessWidget {
-  const _FloatingBubble({required this.size, required this.opacity});
+class _ActionChip extends StatefulWidget {
+  const _ActionChip({
+    required this.keyName,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
-  final double size;
-  final double opacity;
+  final String keyName;
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  State<_ActionChip> createState() => _ActionChipState();
+}
+
+class _ActionChipState extends State<_ActionChip> {
+  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [
-            Colors.white.withValues(alpha: opacity + 0.18),
-            QwColors.aqua.withValues(alpha: opacity),
-          ],
+    return GestureDetector(
+      key: ValueKey(widget.keyName),
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapCancel: () => setState(() => _pressed = false),
+      onTapUp: (_) {
+        setState(() => _pressed = false);
+        widget.onTap();
+      },
+      child: AnimatedScale(
+        duration: const Duration(milliseconds: 120),
+        scale: _pressed ? 0.97 : 1,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.22),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(widget.icon, color: Colors.white, size: 18),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  widget.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.58)),
       ),
     );
   }
 }
 
-class _WaveClipper extends CustomClipper<Path> {
-  const _WaveClipper({required this.progress});
+class _HeaderIconButton extends StatelessWidget {
+  const _HeaderIconButton({
+    required this.keyName,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
 
-  final double progress;
-
-  @override
-  Path getClip(Size size) {
-    final waveHeight = math.max(10.0, size.height * 0.035);
-    final phase = progress * math.pi;
-    final path = Path()..moveTo(0, waveHeight);
-
-    for (var x = 0.0; x <= size.width; x += 8) {
-      final y =
-          waveHeight + math.sin((x / size.width * math.pi * 2) + phase) * 5;
-      path.lineTo(x, y);
-    }
-
-    path
-      ..lineTo(size.width, size.height)
-      ..lineTo(0, size.height)
-      ..close();
-    return path;
-  }
+  final String keyName;
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
 
   @override
-  bool shouldReclip(covariant _WaveClipper oldClipper) {
-    return oldClipper.progress != progress;
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: ValueKey(keyName),
+        onTap: onTap,
+        customBorder: const CircleBorder(),
+        child: Container(
+          width: 38,
+          height: 38,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.28),
+            shape: BoxShape.circle,
+            border: Border.all(color: Colors.white.withValues(alpha: 0.4)),
+          ),
+          child: Icon(icon, color: Colors.white, size: 20, semanticLabel: label),
+        ),
+      ),
+    );
   }
 }
 

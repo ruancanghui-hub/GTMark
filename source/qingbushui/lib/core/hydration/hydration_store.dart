@@ -243,6 +243,14 @@ class HydrationStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool hasShownDayRecap(String dayKey) {
+    return _prefs!.getBool('day_recap_$dayKey') ?? false;
+  }
+
+  Future<void> markDayRecapShown(String dayKey) async {
+    await _prefs!.setBool('day_recap_$dayKey', true);
+  }
+
   static HydrationStore of() {
     final i = _instance;
     if (i == null) throw StateError('HydrationStore not initialized');

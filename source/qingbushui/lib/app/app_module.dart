@@ -7,6 +7,7 @@ import '../modules/onboarding/onboarding_module.dart';
 import '../modules/record/record_module.dart';
 import '../modules/legal/legal_module.dart';
 import '../modules/reminders/reminder_module.dart';
+import '../modules/settings/settings_module.dart';
 import '../modules/splash/splash_module.dart';
 
 class AppModule extends Module {
@@ -21,6 +22,7 @@ class AppModule extends Module {
     r.module('/splash', module: SplashModule());
     r.module('/onboarding', module: OnboardingModule());
     r.module('/main', module: MainModule());
+    r.module('/settings', module: SettingsModule());
     r.module('/record', module: RecordModule());
     r.module('/drink', module: DrinkModule());
     r.module('/reminders', module: ReminderModule());

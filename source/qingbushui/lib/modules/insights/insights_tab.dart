@@ -9,9 +9,10 @@ import '../../shared/widgets/qw_main_tab_layout.dart';
 import '../../shared/widgets/qw_screen_shell.dart';
 
 class InsightsTab extends StatelessWidget {
-  const InsightsTab({super.key, required this.onNavTap});
+  const InsightsTab({super.key, this.onNavTap});
 
-  final ValueChanged<int> onNavTap;
+  /// When null, renders as a pushed tips page (no bottom nav).
+  final ValueChanged<int>? onNavTap;
 
   static const _sections = [
     (
@@ -46,19 +47,24 @@ class InsightsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      body: QwScreenShell(
-        padding: EdgeInsets.zero,
-        child: QwMainTabLayout(
-          navIndex: 2,
-          onNavTap: onNavTap,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 12, 20, 8),
+          child: Row(
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+              if (onNavTap == null)
+                IconButton(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new_rounded,
+                    color: Colors.white,
+                  ),
+                ),
+              Expanded(
                 child: Text(
-                  l10n.insights,
+                  l10n.tipsTitle,
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 24,
@@ -67,50 +73,63 @@ class InsightsTab extends StatelessWidget {
                   ),
                 ),
               ),
-              Expanded(
-                child: ListView.builder(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  itemCount: _sections.length,
-                  itemBuilder: (context, i) {
-                    final (section, asset, cards) = _sections[i];
-                    final title = l10n.insightSectionTitle(section);
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Text(
-                              title,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w600,
-                                fontSize: 16,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          SizedBox(
-                            height: 172,
-                            child: ListView.separated(
-                              scrollDirection: Axis.horizontal,
-                              padding: const EdgeInsets.symmetric(horizontal: 20),
-                              itemCount: cards.length,
-                              separatorBuilder: (context, index) =>
-                                  const SizedBox(width: 12),
-                              itemBuilder: (context, j) =>
-                                  _insightCard(context, section, cards[j], asset),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ),
             ],
           ),
         ),
+        Expanded(
+          child: ListView.builder(
+            padding: const EdgeInsets.only(bottom: 8),
+            itemCount: _sections.length,
+            itemBuilder: (context, i) {
+              final (section, asset, cards) = _sections[i];
+              final title = l10n.insightSectionTitle(section);
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Text(
+                        title,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      height: 172,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        itemCount: cards.length,
+                        separatorBuilder: (context, index) =>
+                            const SizedBox(width: 12),
+                        itemBuilder: (context, j) =>
+                            _insightCard(context, section, cards[j], asset),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+
+    return Scaffold(
+      body: QwScreenShell(
+        padding: EdgeInsets.zero,
+        child: onNavTap == null
+            ? content
+            : QwMainTabLayout(
+                navIndex: 1,
+                onNavTap: onNavTap!,
+                child: content,
+              ),
       ),
     );
   }

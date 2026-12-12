@@ -5,6 +5,7 @@ import '../../l10n/app_localizations.dart';
 import '../assets/qw_assets.dart';
 import 'qw_asset_icon.dart';
 
+/// Two-tab shell: Today | Progress, with center add CTA.
 class QwBottomNav extends StatelessWidget {
   const QwBottomNav({
     super.key,
@@ -20,13 +21,6 @@ class QwBottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final items = [
-      (QwAssets.navToday, l10n.navToday),
-      (QwAssets.navHistory, l10n.navHistory),
-      (QwAssets.navAdd, l10n.navAdd),
-      (QwAssets.navInsights, l10n.navInsights),
-      (QwAssets.navMe, l10n.navMe),
-    ];
 
     return SizedBox(
       height: 86,
@@ -60,32 +54,27 @@ class QwBottomNav extends StatelessWidget {
                 child: Row(
                   children: [
                     _NavItem(
-                      item: items[0],
+                      asset: QwAssets.navToday,
+                      label: l10n.navToday,
                       selected: index == 0,
                       onTap: () => onTap(0),
                     ),
-                    _NavItem(
-                      item: items[1],
-                      selected: index == 1,
-                      onTap: () => onTap(1),
-                    ),
                     const Expanded(child: SizedBox()),
                     _NavItem(
-                      item: items[3],
-                      selected: index == 2,
-                      onTap: () => onTap(2),
-                    ),
-                    _NavItem(
-                      item: items[4],
-                      selected: index == 3,
-                      onTap: () => onTap(3),
+                      asset: QwAssets.navHistory,
+                      label: l10n.navProgress,
+                      selected: index == 1,
+                      onTap: () => onTap(1),
                     ),
                   ],
                 ),
               ),
             ),
           ),
-          Positioned(top: 0, child: _AddButton(onPressed: onAdd, label: l10n.navAdd)),
+          Positioned(
+            top: 0,
+            child: _AddButton(onPressed: onAdd, label: l10n.navAdd),
+          ),
         ],
       ),
     );
@@ -94,18 +83,19 @@ class QwBottomNav extends StatelessWidget {
 
 class _NavItem extends StatelessWidget {
   const _NavItem({
-    required this.item,
+    required this.asset,
+    required this.label,
     required this.selected,
     required this.onTap,
   });
 
-  final (String, String) item;
+  final String asset;
+  final String label;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final (asset, label) = item;
     final color = selected ? QwColors.primary : const Color(0xFFB7C0CD);
     return Expanded(
       child: InkWell(
@@ -113,11 +103,15 @@ class _NavItem extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            QwAssetIcon(
-              asset: asset,
-              label: '$label tab icon',
-              size: selected ? 31 : 27,
-              opacity: selected ? 1 : 0.46,
+            AnimatedScale(
+              duration: const Duration(milliseconds: 160),
+              scale: selected ? 1.06 : 1,
+              child: QwAssetIcon(
+                asset: asset,
+                label: '$label tab icon',
+                size: selected ? 31 : 27,
+                opacity: selected ? 1 : 0.46,
+              ),
             ),
             const SizedBox(height: 2),
             Text(

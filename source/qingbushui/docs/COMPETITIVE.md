@@ -1,34 +1,22 @@
-# 竞品还原基准 — 轻补水 vs Water Tracker
+# 竞品基准 — 轻补水 vs Waterllama
 
-竞品：[Water Tracker: Water Reminder](https://play.google.com/store/apps/details?id=watertracker.waterreminder.watertrackerapp.drinkwater)
+竞品：[Water tracker Waterllama](https://apps.apple.com/us/app/water-tracker-waterllama/id1454778585)（App Store id `1454778585`）
 
-## 策略变更（Pivot）
+## 策略（Pivot）
 
 | 原策略 | 现策略 |
 |--------|--------|
-| Material3 差异化 UI | **1:1 视觉对标** |
-| 预设按钮为主交互 | **滑动调量为主** |
-| 3 Tab 导航 | **4 Tab：Today/History/Insights/Me** |
+| Google Play Water Tracker 1:1 视觉还原 | **Waterllama 体验对标**（机制 + 动效气质） |
+| 4 Tab：Today/History/Insights/Me | **2 Tab：Today/Progress** + 设置齿轮；挑战/图鉴/小知识浮层 |
+| 工具向水瓶进度 | **自有水元素角色灌满** + 全页微交互 |
+| AdMob | **去广告**；Premium 形态预留 |
 
-## 还原基准截图
+## 明确不做
 
-| 编号 | 屏 | 实现 |
-|------|-----|------|
-| S02 | Today | `HomeTab` |
-| S04 | Slide drink | `SlideDrinkPage` |
-| S01 | Add drink | `DrinkSelectPage` |
-| S06 | History | `HistoryTab` |
-| S07 | Mute at night | `MuteAtNightPage` |
-| S05 | Onboarding | `OnboardingPage` |
+- 复制 Waterllama 羊驼 IP、商标、像素布局
+- iMessage Stickers
+- P0 追 140 角色 / 150 饮品数量
 
-## 竞品差评 → 本版对策
+## 规划
 
-| 差评 | 对策 |
-|------|------|
-| 多饮品宣传不实 | 完整实现 S01 网格 |
-| 广告侵入 | 不接入，Remove Ads 占位 |
-| 全屏提醒耗电 | UI 还原，通知用标准 local notification |
-
-## 验收
-
-见 `docs/ACCEPTANCE_REPORT.md` — 核心 5 屏 ≥90 分。
+见 `docs/WATERLLAMA_PIVOT_PLAN.md` 与仓库根 `CONTEXT.md`。

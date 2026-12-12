@@ -15,9 +15,10 @@ import '../../shared/widgets/qw_main_tab_layout.dart';
 import '../../shared/widgets/qw_screen_shell.dart';
 
 class MeTab extends StatefulWidget {
-  const MeTab({super.key, required this.onNavTap});
+  const MeTab({super.key, this.onNavTap});
 
-  final ValueChanged<int> onNavTap;
+  /// When null, renders as a pushed settings page (no bottom nav).
+  final ValueChanged<int>? onNavTap;
 
   @override
   State<MeTab> createState() => _MeTabState();
@@ -45,21 +46,84 @@ class _MeTabState extends State<MeTab> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final goal = _store.profile?.dailyGoalMl ?? VolumeFormat.mlFromOz(60);
-    return Scaffold(
-      body: QwScreenShell(
-        padding: EdgeInsets.zero,
-        child: QwMainTabLayout(
-          navIndex: 3,
-          onNavTap: widget.onNavTap,
-          child: Column(
+    final list = ListView(
+      children: [
+        _tile(QwAssets.settingFeedback, l10n.feedback, _openFeedback),
+        _tile(
+          QwAssets.settingUnit,
+          l10n.unit,
+          _toggleUnit,
+          subtitle: Text(_store.unit == VolumeUnit.oz ? 'oz' : 'ml'),
+        ),
+        _tile(
+          QwAssets.settingRecalculate,
+          l10n.language,
+          _toggleLanguage,
+          subtitle: Text(l10n.localeDisplayName),
+        ),
+        _tile(
+          QwAssets.settingRecalculate,
+          l10n.personalDetails,
+          _editProfile,
+          subtitle: Text(_profileSubtitle(context)),
+        ),
+        _tile(
+          QwAssets.settingDailyGoal,
+          l10n.dailyGoal,
+          _editDailyGoal,
+          subtitle: Text(VolumeFormat.display(goal, _store.unit)),
+        ),
+        _tile(
+          QwAssets.settingReminder,
+          l10n.reminders,
+          () => Modular.to.pushNamed('/reminders/'),
+        ),
+        _tile(
+          QwAssets.settingMuteNight,
+          l10n.muteAtNight,
+          () => Modular.to.pushNamed('/reminders/mute'),
+        ),
+        _tile(
+          QwAssets.navInsights,
+          l10n.tipsTitle,
+          () => Modular.to.pushNamed('/settings/tips'),
+        ),
+        _tile(
+          QwAssets.settingRecalculate,
+          l10n.privacyPolicy,
+          () => Modular.to.pushNamed('/legal/'),
+        ),
+        _tile(
+          QwAssets.settingRecalculate,
+          l10n.termsOfService,
+          () => Modular.to.pushNamed('/legal/terms'),
+        ),
+        _tile(
+          QwAssets.settingRecalculate,
+          l10n.recalculateGoal,
+          _recalculateGoal,
+        ),
+      ],
+    );
+
+    final body = Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 12, 20, 8),
+          child: Row(
             children: [
-              Padding(
-                padding: const EdgeInsets.all(20),
+              if (widget.onNavTap == null)
+                IconButton(
+                  onPressed: () => Modular.to.pop(),
+                  icon: const Icon(Icons.arrow_back_ios_new_rounded,
+                      color: Colors.white),
+                ),
+              Expanded(
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
                     l10n.me,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 24,
                       fontWeight: FontWeight.w900,
@@ -67,65 +131,23 @@ class _MeTabState extends State<MeTab> {
                   ),
                 ),
               ),
-              Expanded(
-                child: ListView(
-                  children: [
-                    _tile(QwAssets.settingFeedback, l10n.feedback, _openFeedback),
-                    _tile(
-                      QwAssets.settingUnit,
-                      l10n.unit,
-                      _toggleUnit,
-                      subtitle: Text(_store.unit == VolumeUnit.oz ? 'oz' : 'ml'),
-                    ),
-                    _tile(
-                      QwAssets.settingRecalculate,
-                      l10n.language,
-                      _toggleLanguage,
-                      subtitle: Text(l10n.localeDisplayName),
-                    ),
-                    _tile(
-                      QwAssets.settingRecalculate,
-                      l10n.personalDetails,
-                      _editProfile,
-                      subtitle: Text(_profileSubtitle(context)),
-                    ),
-                    _tile(
-                      QwAssets.settingDailyGoal,
-                      l10n.dailyGoal,
-                      _editDailyGoal,
-                      subtitle: Text(VolumeFormat.display(goal, _store.unit)),
-                    ),
-                    _tile(
-                      QwAssets.settingReminder,
-                      l10n.reminders,
-                      () => Modular.to.pushNamed('/reminders/'),
-                    ),
-                    _tile(
-                      QwAssets.settingMuteNight,
-                      l10n.muteAtNight,
-                      () => Modular.to.pushNamed('/reminders/mute'),
-                    ),
-                    _tile(
-                      QwAssets.settingRecalculate,
-                      l10n.privacyPolicy,
-                      () => Modular.to.pushNamed('/legal/'),
-                    ),
-                    _tile(
-                      QwAssets.settingRecalculate,
-                      l10n.termsOfService,
-                      () => Modular.to.pushNamed('/legal/terms'),
-                    ),
-                    _tile(
-                      QwAssets.settingRecalculate,
-                      l10n.recalculateGoal,
-                      _recalculateGoal,
-                    ),
-                  ],
-                ),
-              ),
             ],
           ),
         ),
+        Expanded(child: list),
+      ],
+    );
+
+    return Scaffold(
+      body: QwScreenShell(
+        padding: EdgeInsets.zero,
+        child: widget.onNavTap == null
+            ? body
+            : QwMainTabLayout(
+                navIndex: 1,
+                onNavTap: widget.onNavTap!,
+                child: body,
+              ),
       ),
     );
   }
@@ -138,22 +160,24 @@ class _MeTabState extends State<MeTab> {
   }) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 18, vertical: 6),
-      decoration: BoxDecoration(
+      child: Material(
         color: Colors.white.withValues(alpha: 0.92),
         borderRadius: BorderRadius.circular(22),
-      ),
-      child: ListTile(
-        leading: QwAssetIcon(asset: iconAsset, label: '$title icon', size: 42),
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontWeight: FontWeight.w800,
-            color: QwColors.ink,
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          leading:
+              QwAssetIcon(asset: iconAsset, label: '$title icon', size: 42),
+          title: Text(
+            title,
+            style: const TextStyle(
+              fontWeight: FontWeight.w800,
+              color: QwColors.ink,
+            ),
           ),
+          subtitle: subtitle,
+          trailing: const Icon(Icons.chevron_right),
+          onTap: onTap,
         ),
-        subtitle: subtitle,
-        trailing: const Icon(Icons.chevron_right),
-        onTap: onTap,
       ),
     );
   }

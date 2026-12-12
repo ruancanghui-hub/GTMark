@@ -30,9 +30,28 @@ class AppLocalizations {
   // Bottom nav
   String get navToday => isZh ? '今日' : 'Today';
   String get navHistory => isZh ? '历史' : 'History';
+  String get navProgress => isZh ? '进度' : 'Progress';
   String get navAdd => isZh ? '添加' : 'Add';
   String get navInsights => isZh ? '资讯' : 'Insights';
   String get navMe => isZh ? '我的' : 'Me';
+  String get tipsTitle => isZh ? '小知识' : 'Tips';
+  String get challengesTitle => isZh ? '挑战' : 'Challenges';
+  String get challengesHint => isZh
+      ? '完成挑战可解锁新的水元素伙伴。'
+      : 'Finish challenges to unlock water-element friends.';
+  String challengeReward(String name) =>
+      isZh ? '奖励角色：$name' : 'Unlocks: $name';
+  String get collectionTitle => isZh ? '角色图鉴' : 'Collection';
+  String get heroCharacterName => isZh ? '清清' : 'Qingqing';
+  String get locked => isZh ? '未解锁' : 'Locked';
+  String get unlocked => isZh ? '已解锁' : 'Unlocked';
+  String get streakLabel => isZh ? '连续达标' : 'Streak';
+  String streakDays(int days) => isZh ? '$days 天' : '$days days';
+  String get dayRecapTitle => isZh ? '今日回顾' : 'Day recap';
+  String dayRecapBody(int percent) => isZh
+      ? '你已经完成今日目标的 $percent%。继续给清清补水吧！'
+      : 'You are at $percent% of today’s goal. Keep filling Qingqing!';
+
 
   // Home
   String get goal => isZh ? '目标' : 'Goal';
@@ -123,18 +142,40 @@ class AppLocalizations {
         return isZh ? '标准杯' : 'Standard Glass';
       case 'largeGlass':
         return isZh ? '大杯' : 'Large Glass';
+      case 'bottle':
+        return isZh ? '水瓶' : 'Bottle';
+      case 'sparklingWater':
+        return isZh ? '气泡水' : 'Sparkling water';
       case 'tea':
         return drinkLabel(DrinkType.tea);
+      case 'herbalTea':
+        return isZh ? '花草茶' : 'Herbal tea';
       case 'coffee':
         return drinkLabel(DrinkType.coffee);
+      case 'latte':
+        return isZh ? '拿铁' : 'Latte';
       case 'milk':
         return drinkLabel(DrinkType.milk);
+      case 'yogurtDrink':
+        return isZh ? '酸奶饮' : 'Yogurt drink';
       case 'orangeJuice':
         return drinkLabel(DrinkType.orangeJuice);
+      case 'appleJuice':
+        return isZh ? '苹果汁' : 'Apple juice';
+      case 'lemonade':
+        return isZh ? '柠檬水' : 'Lemonade';
       case 'beer':
         return drinkLabel(DrinkType.beer);
       case 'coldDrink':
         return drinkLabel(DrinkType.coldDrink);
+      case 'smoothie':
+        return isZh ? '果昔' : 'Smoothie';
+      case 'sportsDrink':
+        return isZh ? '运动饮料' : 'Sports drink';
+      case 'coconutWater':
+        return isZh ? '椰子水' : 'Coconut water';
+      case 'soup':
+        return isZh ? '汤' : 'Soup';
       default:
         return key;
     }

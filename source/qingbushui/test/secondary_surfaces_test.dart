@@ -35,7 +35,7 @@ void main() {
       l10nTestApp(Scaffold(body: InsightsTab(onNavTap: (_) {}))),
     );
     await tester.pumpAndSettle();
-    expect(find.text('INSIGHTS'), findsOneWidget);
+    expect(find.text('Tips'), findsOneWidget);
     expect(find.text('Water Drinking'), findsOneWidget);
 
     await tester.pumpWidget(
