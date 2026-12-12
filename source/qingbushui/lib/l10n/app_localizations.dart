@@ -111,6 +111,43 @@ class AppLocalizations {
       ? '选择饮品，然后滑动调节精确容量。'
       : 'Pick a drink, then slide to tune the exact amount.';
   String choicesCount(int n) => isZh ? '$n 种选择' : '$n choices';
+  String get sectionCustom => isZh ? '自定义' : 'CUSTOM';
+  String get createCustomDrink => isZh ? '创建自定义饮品' : 'Create custom drink';
+  String get addCustomDrink => isZh ? '自定义饮品' : 'Custom drink';
+  String get customDrinkName => isZh ? '名称' : 'Name';
+  String get customDrinkNameHint =>
+      isZh ? '例如：柠檬气泡水' : 'e.g. Lemon sparkling';
+  String get customDrinkNameRequired =>
+      isZh ? '请输入饮品名称' : 'Please enter a drink name';
+  String get defaultAmount => isZh ? '默认容量' : 'Default amount';
+  String get customDrinkColor => isZh ? '颜色' : 'Color';
+  String get saveCustomDrink => isZh ? '保存饮品' : 'Save drink';
+  String get viewCharts => isZh ? '图表' : 'Charts';
+  String get viewCalendar => isZh ? '日历' : 'Calendar';
+  String get calendarGoalMet => isZh ? '达标' : 'Goal met';
+  String get calendarPartial => isZh ? '有记录' : 'Logged';
+  String calendarMonthTitle(DateTime month) {
+    if (isZh) return '${month.year}年${month.month}月';
+    const names = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    return '${names[month.month - 1]} ${month.year}';
+  }
+
+  List<String> get calendarWeekdayLabels => isZh
+      ? const ['日', '一', '二', '三', '四', '五', '六']
+      : const ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
   // Drinks
   String drinkLabel(DrinkType type) {

@@ -17,57 +17,145 @@ class DrinkSelectPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final store = HydrationStore.of();
-    final unit = store.unit;
-    final lastDrinkOz = store.lastDrinkVolumeMl == null
-        ? null
-        : VolumeFormat.ozFromMl(store.lastDrinkVolumeMl!);
-    final presets = DrinkCatalog.all();
-    final water = presets.where((p) => p.section == 'WATER').toList();
-    final other = presets.where((p) => p.section == 'OTHER').toList();
+    return ListenableBuilder(
+      listenable: store,
+      builder: (context, _) {
+        final l10n = AppLocalizations.of(context);
+        final unit = store.unit;
+        final lastDrinkOz = store.lastDrinkVolumeMl == null
+            ? null
+            : VolumeFormat.ozFromMl(store.lastDrinkVolumeMl!);
+        final presets = DrinkCatalog.all();
+        final water = presets.where((p) => p.section == 'WATER').toList();
+        final other = presets.where((p) => p.section == 'OTHER').toList();
+        final customs = store.customDrinks;
 
-    return Scaffold(
-      body: QwScreenShell(
-        padding: EdgeInsets.zero,
-        child: Column(
+        return Scaffold(
+          body: QwScreenShell(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                  child: _Header(
+                    onBack: () => Modular.to.pop(),
+                    title: l10n.chooseYourSip,
+                    onAddCustom: () => Modular.to.pushNamed('/drink/custom'),
+                  ),
+                ),
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
+                    children: [
+                      _HeroCard(title: l10n.buildYourCup),
+                      const SizedBox(height: 22),
+                      _section(
+                        context,
+                        l10n.sectionWater,
+                        water,
+                        unit: unit,
+                        lastDrinkOz: lastDrinkOz,
+                        isWater: true,
+                      ),
+                      const SizedBox(height: 26),
+                      _section(
+                        context,
+                        l10n.sectionOther,
+                        other,
+                        unit: unit,
+                        lastDrinkOz: lastDrinkOz,
+                        isWater: false,
+                      ),
+                      const SizedBox(height: 26),
+                      _customSection(
+                        context,
+                        customs,
+                        unit: unit,
+                        lastDrinkOz: lastDrinkOz,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _customSection(
+    BuildContext context,
+    List<CustomDrink> customs, {
+    required VolumeUnit unit,
+    required double? lastDrinkOz,
+  }) {
+    final l10n = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-              child: _Header(
-                onBack: () => Modular.to.pop(),
-                title: l10n.chooseYourSip,
+            Expanded(
+              child: Text(
+                l10n.sectionCustom,
+                style: const TextStyle(
+                  color: QwColors.ink,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 22,
+                ),
               ),
             ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 18, 20, 32),
-                children: [
-                  _HeroCard(title: l10n.buildYourCup),
-                  const SizedBox(height: 22),
-                  _section(
-                    context,
-                    l10n.sectionWater,
-                    water,
-                    unit: unit,
-                    lastDrinkOz: lastDrinkOz,
-                    isWater: true,
-                  ),
-                  const SizedBox(height: 26),
-                  _section(
-                    context,
-                    l10n.sectionOther,
-                    other,
-                    unit: unit,
-                    lastDrinkOz: lastDrinkOz,
-                    isWater: false,
-                  ),
-                ],
-              ),
+            QwGlassChip(
+              asset: QwAssets.drinkWaterBottle,
+              label: l10n.choicesCount(customs.length),
             ),
           ],
         ),
-      ),
+        const SizedBox(height: 14),
+        if (customs.isEmpty)
+          _AddCustomCard(
+            onTap: () => Modular.to.pushNamed('/drink/custom'),
+          )
+        else
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 14,
+              childAspectRatio: 0.76,
+            ),
+            itemCount: customs.length + 1,
+            itemBuilder: (_, i) {
+              if (i == customs.length) {
+                return _AddCustomCard(
+                  onTap: () => Modular.to.pushNamed('/drink/custom'),
+                );
+              }
+              final drink = customs[i];
+              final displayOz = lastDrinkOz ?? drink.defaultOz;
+              return _CustomDrinkItem(
+                drink: drink,
+                amount: VolumeFormat.display(
+                  VolumeFormat.mlFromOz(displayOz),
+                  unit,
+                ),
+                onTap: () => Modular.to.pushNamed(
+                  '/drink/slide',
+                  arguments: {
+                    'type': DrinkType.custom.index,
+                    'oz': displayOz,
+                    'label': drink.id,
+                    'displayName': drink.name,
+                  },
+                ),
+              );
+            },
+          ),
+      ],
     );
   }
 
@@ -231,11 +319,145 @@ class DrinkSelectPage extends StatelessWidget {
   }
 }
 
+class _CustomDrinkItem extends StatelessWidget {
+  const _CustomDrinkItem({
+    required this.drink,
+    required this.amount,
+    required this.onTap,
+  });
+
+  final CustomDrink drink;
+  final String amount;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Color(drink.fillColor);
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(24),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(8, 12, 8, 10),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.92),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: Colors.white),
+          ),
+          child: Column(
+            children: [
+              Container(
+                height: 64,
+                width: 64,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: color.withValues(alpha: 0.22),
+                ),
+                child: Icon(Icons.local_drink_rounded, color: color, size: 30),
+              ),
+              const SizedBox(height: 9),
+              Expanded(
+                child: Center(
+                  child: Text(
+                    drink.name,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: QwColors.ink,
+                      fontSize: 12,
+                      height: 1.08,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+              Text(
+                amount,
+                style: const TextStyle(
+                  color: QwColors.primary,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 13,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AddCustomCard extends StatefulWidget {
+  const _AddCustomCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  State<_AddCustomCard> createState() => _AddCustomCardState();
+}
+
+class _AddCustomCardState extends State<_AddCustomCard> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return GestureDetector(
+      key: const ValueKey('add-custom-drink'),
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapCancel: () => setState(() => _pressed = false),
+      onTapUp: (_) {
+        setState(() => _pressed = false);
+        widget.onTap();
+      },
+      child: AnimatedScale(
+        duration: const Duration(milliseconds: 120),
+        scale: _pressed ? 0.96 : 1,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(8, 12, 8, 10),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.72),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(
+              color: QwColors.primary.withValues(alpha: 0.35),
+              width: 1.4,
+            ),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.add_rounded, color: QwColors.primary, size: 34),
+              const SizedBox(height: 8),
+              Text(
+                l10n.addCustomDrink,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: const TextStyle(
+                  color: QwColors.primary,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _Header extends StatelessWidget {
-  const _Header({required this.onBack, required this.title});
+  const _Header({
+    required this.onBack,
+    required this.title,
+    required this.onAddCustom,
+  });
 
   final VoidCallback onBack;
   final String title;
+  final VoidCallback onAddCustom;
 
   @override
   Widget build(BuildContext context) {
@@ -262,6 +484,16 @@ class _Header extends StatelessWidget {
               fontSize: 24,
               fontWeight: FontWeight.w900,
             ),
+          ),
+        ),
+        Material(
+          color: Colors.white.withValues(alpha: 0.28),
+          shape: const CircleBorder(),
+          child: IconButton(
+            key: const ValueKey('header-add-custom-drink'),
+            tooltip: AppLocalizations.of(context).createCustomDrink,
+            onPressed: onAddCustom,
+            icon: const Icon(Icons.add_rounded, color: Colors.white),
           ),
         ),
       ],

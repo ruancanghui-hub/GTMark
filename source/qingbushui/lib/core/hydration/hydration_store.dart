@@ -31,6 +31,7 @@ class HydrationStore extends ChangeNotifier {
   AppLocale _locale = AppLocale.zh;
   ReminderPrefs _reminders = const ReminderPrefs();
   Set<String> _unlockedCharacterIds = {CharacterCatalog.hero.id};
+  List<CustomDrink> _customDrinks = [];
 
   UserProfile? get profile => _profile;
   List<IntakeRecord> get records => List.unmodifiable(_records);
@@ -41,6 +42,7 @@ class HydrationStore extends ChangeNotifier {
   ReminderPrefs get reminders => _reminders;
   Set<String> get unlockedCharacterIds =>
       Set<String>.unmodifiable(_unlockedCharacterIds);
+  List<CustomDrink> get customDrinks => List.unmodifiable(_customDrinks);
 
   bool isCharacterUnlocked(String id) => _unlockedCharacterIds.contains(id);
 
@@ -90,8 +92,15 @@ class HydrationStore extends ChangeNotifier {
         drinkType: DrinkType.values[m['drinkType'] as int],
         volumeMl: m['volumeMl'] as int,
         note: m['note'] as String?,
+        label: m['label'] as String?,
       );
     }).toList();
+    final customJson = p.getStringList('customDrinks') ?? [];
+    _customDrinks = customJson
+        .map(
+          (s) => CustomDrink.fromJson(jsonDecode(s) as Map<String, dynamic>),
+        )
+        .toList();
     _lastDrinkVolumeMl = p.getInt('lastDrinkVolumeMl');
     _unit = VolumeUnit.values[p.getInt('unit') ?? VolumeUnit.oz.index];
     _themeMode = ThemeMode.values[p.getInt('themeMode') ?? 0];
@@ -173,6 +182,7 @@ class HydrationStore extends ChangeNotifier {
     required DrinkType drinkType,
     required int volumeMl,
     String? note,
+    String? label,
     DateTime? at,
   }) async {
     final record = IntakeRecord(
@@ -181,6 +191,7 @@ class HydrationStore extends ChangeNotifier {
       drinkType: drinkType,
       volumeMl: volumeMl,
       note: note,
+      label: label,
     );
     _records = [record, ..._records];
     _lastDrinkVolumeMl = volumeMl;
@@ -188,6 +199,36 @@ class HydrationStore extends ChangeNotifier {
     await _persistRecords();
     await _syncChallengeUnlocks();
     notifyListeners();
+  }
+
+  Future<CustomDrink> addCustomDrink({
+    required String name,
+    required double defaultOz,
+    int fillColor = 0xFF26A69A,
+  }) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) {
+      throw ArgumentError('Custom drink name cannot be empty');
+    }
+    final drink = CustomDrink(
+      id: _uuid.v4(),
+      name: trimmed,
+      defaultOz: defaultOz.clamp(1, 32).toDouble(),
+      fillColor: fillColor,
+    );
+    _customDrinks = [drink, ..._customDrinks];
+    await _persistCustomDrinks();
+    notifyListeners();
+    return drink;
+  }
+
+  Future<bool> deleteCustomDrink(String id) async {
+    final next = _customDrinks.where((d) => d.id != id).toList();
+    if (next.length == _customDrinks.length) return false;
+    _customDrinks = next;
+    await _persistCustomDrinks();
+    notifyListeners();
+    return true;
   }
 
   Future<bool> updateIntake(IntakeRecord updated) async {
@@ -240,9 +281,17 @@ class HydrationStore extends ChangeNotifier {
               'drinkType': r.drinkType.index,
               'volumeMl': r.volumeMl,
               'note': r.note,
+              'label': r.label,
             }),
           )
           .toList(),
+    );
+  }
+
+  Future<void> _persistCustomDrinks() async {
+    await _prefs!.setStringList(
+      'customDrinks',
+      _customDrinks.map((d) => jsonEncode(d.toJson())).toList(),
     );
   }
 

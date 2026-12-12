@@ -7,6 +7,7 @@ import '../../core/hydration/hydration_store.dart';
 import '../../core/hydration/models.dart';
 import '../../core/hydration/volume_format.dart';
 import '../../shared/assets/qw_assets.dart';
+import '../../shared/widgets/intake_calendar.dart';
 import '../../shared/widgets/qw_asset_icon.dart';
 import '../../shared/widgets/qw_main_tab_layout.dart';
 import '../../shared/widgets/qw_screen_shell.dart';
@@ -24,6 +25,9 @@ class _HistoryTabState extends State<HistoryTab>
     with SingleTickerProviderStateMixin {
   late final HydrationStore _store;
   late final TabController _tab;
+  bool _showCalendar = false;
+  late DateTime _calendarMonth;
+  late DateTime _selectedDay;
 
   @override
   void initState() {
@@ -32,6 +36,9 @@ class _HistoryTabState extends State<HistoryTab>
     _store.addListener(_onChange);
     _tab = TabController(length: 3, vsync: this);
     _tab.addListener(() => setState(() {}));
+    final now = DateTime.now();
+    _selectedDay = DateTime(now.year, now.month, now.day);
+    _calendarMonth = DateTime(now.year, now.month);
   }
 
   @override
@@ -53,6 +60,7 @@ class _HistoryTabState extends State<HistoryTab>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final goal = _store.profile?.dailyGoalMl ?? VolumeFormat.mlFromOz(60);
     final goalOz = VolumeFormat.ozFromMl(goal);
     final dayCount = _tab.index == 0 ? 1 : (_tab.index == 1 ? 7 : 30);
@@ -74,18 +82,27 @@ class _HistoryTabState extends State<HistoryTab>
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 8),
-            TabBar(
-              controller: _tab,
-              indicatorColor: Colors.white,
-              indicatorWeight: 3,
-              labelColor: Colors.white,
-              unselectedLabelColor: Colors.white60,
-              tabs: [
-                Tab(text: AppLocalizations.of(context).tabDay),
-                Tab(text: AppLocalizations.of(context).tabWeek),
-                Tab(text: AppLocalizations.of(context).tabMonth),
-              ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: _ViewToggle(
+                showCalendar: _showCalendar,
+                onCharts: () => setState(() => _showCalendar = false),
+                onCalendar: () => setState(() => _showCalendar = true),
+              ),
             ),
+            if (!_showCalendar)
+              TabBar(
+                controller: _tab,
+                indicatorColor: Colors.white,
+                indicatorWeight: 3,
+                labelColor: Colors.white,
+                unselectedLabelColor: Colors.white60,
+                tabs: [
+                  Tab(text: l10n.tabDay),
+                  Tab(text: l10n.tabWeek),
+                  Tab(text: l10n.tabMonth),
+                ],
+              ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
               child: _StreakBanner(
@@ -96,35 +113,46 @@ class _HistoryTabState extends State<HistoryTab>
                 ),
               ),
             ),
-            _HistoryHero(
-              average: VolumeFormat.display(avgMl, _store.unit),
-              total: VolumeFormat.display(totalMl, _store.unit),
-            ),
-            SizedBox(
-              height: 190,
-              child: Container(
-                margin: const EdgeInsets.fromLTRB(20, 12, 20, 6),
-                padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.9),
-                  borderRadius: BorderRadius.circular(28),
-                  boxShadow: [
-                    BoxShadow(
-                      color: QwColors.primaryDeep.withValues(alpha: 0.08),
-                      blurRadius: 18,
-                      offset: const Offset(0, 10),
-                    ),
-                  ],
-                ),
-                child: totals.every((total) => total == 0)
-                    ? _EmptyHistoryChart(
-                        message: AppLocalizations.of(context).noHistoryRecords,
-                      )
-                    : _tab.index == 2
-                    ? _lineChart(totals, goalOz)
-                    : _barChart(totals, goal),
+            if (_showCalendar)
+              IntakeCalendar(
+                month: _calendarMonth,
+                records: _store.records,
+                dailyGoalMl: goal,
+                selectedDay: _selectedDay,
+                onSelectDay: (day) => setState(() => _selectedDay = day),
+                onChangeMonth: (month) => setState(() => _calendarMonth = month),
+              )
+            else ...[
+              _HistoryHero(
+                average: VolumeFormat.display(avgMl, _store.unit),
+                total: VolumeFormat.display(totalMl, _store.unit),
               ),
-            ),
+              SizedBox(
+                height: 190,
+                child: Container(
+                  margin: const EdgeInsets.fromLTRB(20, 12, 20, 6),
+                  padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.9),
+                    borderRadius: BorderRadius.circular(28),
+                    boxShadow: [
+                      BoxShadow(
+                        color: QwColors.primaryDeep.withValues(alpha: 0.08),
+                        blurRadius: 18,
+                        offset: const Offset(0, 10),
+                      ),
+                    ],
+                  ),
+                  child: totals.every((total) => total == 0)
+                      ? _EmptyHistoryChart(
+                          message: l10n.noHistoryRecords,
+                        )
+                      : _tab.index == 2
+                          ? _lineChart(totals, goalOz)
+                          : _barChart(totals, goal),
+                ),
+              ),
+            ],
             Expanded(child: _historyList()),
           ],
         ),
@@ -233,15 +261,21 @@ class _HistoryTabState extends State<HistoryTab>
 
   Widget _historyList() {
     final l10n = AppLocalizations.of(context);
-    final today = DateTime.now();
+    final day = _showCalendar
+        ? _selectedDay
+        : DateTime(
+            DateTime.now().year,
+            DateTime.now().month,
+            DateTime.now().day,
+          );
     final records = _store.records.where((r) {
-      return r.recordedAt.year == today.year &&
-          r.recordedAt.month == today.month &&
-          r.recordedAt.day == today.day;
+      return r.recordedAt.year == day.year &&
+          r.recordedAt.month == day.month &&
+          r.recordedAt.day == day.day;
     }).toList();
     final dayTotal = records.fold<int>(0, (s, r) => s + r.volumeMl);
     final locale = l10n.isZh ? 'zh_CN' : 'en_US';
-    final dateLabel = DateFormat.MMMd(locale).format(today);
+    final dateLabel = DateFormat.MMMd(locale).format(day);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -318,13 +352,13 @@ class _HistoryTabState extends State<HistoryTab>
                           asset:
                               QwAssets.drinkIconFor(r.drinkType) ??
                               QwAssets.historyRecord,
-                          label: '${_drinkLabel(context, r.drinkType)} icon',
+                          label: '${_recordLabel(context, r)} icon',
                           size: 42,
                         ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
-                            _drinkLabel(context, r.drinkType),
+                            _recordLabel(context, r),
                             style: const TextStyle(
                               color: QwColors.ink,
                               fontWeight: FontWeight.w900,
@@ -628,6 +662,95 @@ class _HistoryTabState extends State<HistoryTab>
 
   String _drinkLabel(BuildContext context, DrinkType type) {
     return AppLocalizations.of(context).drinkLabel(type);
+  }
+
+  String _recordLabel(BuildContext context, IntakeRecord record) {
+    final custom = record.label?.trim();
+    if (custom != null && custom.isNotEmpty) return custom;
+    return _drinkLabel(context, record.drinkType);
+  }
+}
+
+class _ViewToggle extends StatelessWidget {
+  const _ViewToggle({
+    required this.showCalendar,
+    required this.onCharts,
+    required this.onCalendar,
+  });
+
+  final bool showCalendar;
+  final VoidCallback onCharts;
+  final VoidCallback onCalendar;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Container(
+      key: const ValueKey('progress-view-toggle'),
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.22),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: _ToggleChip(
+              label: l10n.viewCharts,
+              selected: !showCalendar,
+              onTap: onCharts,
+            ),
+          ),
+          Expanded(
+            child: _ToggleChip(
+              label: l10n.viewCalendar,
+              selected: showCalendar,
+              onTap: onCalendar,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ToggleChip extends StatelessWidget {
+  const _ToggleChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: selected ? Colors.white : Colors.transparent,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: selected ? QwColors.primary : Colors.white,
+              fontWeight: FontWeight.w900,
+              fontSize: 13,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

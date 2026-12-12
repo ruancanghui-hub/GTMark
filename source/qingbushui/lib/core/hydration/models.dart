@@ -63,6 +63,7 @@ class IntakeRecord {
     required this.drinkType,
     required this.volumeMl,
     this.note,
+    this.label,
   });
 
   final String id;
@@ -70,6 +71,8 @@ class IntakeRecord {
   final DrinkType drinkType;
   final int volumeMl;
   final String? note;
+  /// Optional display name (used for custom beverages).
+  final String? label;
 
   IntakeRecord copyWith({
     String? id,
@@ -77,6 +80,7 @@ class IntakeRecord {
     DrinkType? drinkType,
     int? volumeMl,
     String? note,
+    String? label,
   }) {
     return IntakeRecord(
       id: id ?? this.id,
@@ -84,6 +88,51 @@ class IntakeRecord {
       drinkType: drinkType ?? this.drinkType,
       volumeMl: volumeMl ?? this.volumeMl,
       note: note ?? this.note,
+      label: label ?? this.label,
+    );
+  }
+}
+
+class CustomDrink {
+  const CustomDrink({
+    required this.id,
+    required this.name,
+    required this.defaultOz,
+    this.fillColor = 0xFF26A69A,
+  });
+
+  final String id;
+  final String name;
+  final double defaultOz;
+  final int fillColor;
+
+  CustomDrink copyWith({
+    String? id,
+    String? name,
+    double? defaultOz,
+    int? fillColor,
+  }) {
+    return CustomDrink(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      defaultOz: defaultOz ?? this.defaultOz,
+      fillColor: fillColor ?? this.fillColor,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'name': name,
+        'defaultOz': defaultOz,
+        'fillColor': fillColor,
+      };
+
+  factory CustomDrink.fromJson(Map<String, dynamic> json) {
+    return CustomDrink(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      defaultOz: (json['defaultOz'] as num).toDouble(),
+      fillColor: json['fillColor'] as int? ?? 0xFF26A69A,
     );
   }
 }

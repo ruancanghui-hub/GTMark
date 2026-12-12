@@ -20,6 +20,7 @@ class SlideDrinkPage extends StatefulWidget {
 class _SlideDrinkPageState extends State<SlideDrinkPage> {
   late DrinkType _type;
   late double _oz;
+  String? _label;
   static const _minOz = 1.0;
   static const _maxOz = 32.0;
 
@@ -29,12 +30,14 @@ class _SlideDrinkPageState extends State<SlideDrinkPage> {
     final args = Modular.args.data as Map<String, dynamic>? ?? {};
     _type = DrinkType.values[args['type'] as int? ?? 0];
     _oz = (args['oz'] as num?)?.toDouble() ?? 8;
+    _label = args['displayName'] as String?;
   }
 
   Future<void> _confirm() async {
     await HydrationStore.of().addIntake(
       drinkType: _type,
       volumeMl: VolumeFormat.mlFromOz(_oz),
+      label: _label,
     );
     if (mounted) {
       Modular.to.popUntil(
