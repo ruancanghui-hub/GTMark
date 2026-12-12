@@ -55,7 +55,9 @@ class _MeTabState extends State<MeTab> {
           l10n.premiumTitle,
           () => showPremiumSheet(context),
           subtitle: Text(
-            _store.premiumPreview ? l10n.premiumActive : l10n.premiumInactive,
+            _store.isPremium
+                ? l10n.premiumUnlockedStatus
+                : l10n.premiumInactive,
           ),
         ),
         _tile(

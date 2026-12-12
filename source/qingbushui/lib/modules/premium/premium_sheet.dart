@@ -1,7 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../app/qing_theme.dart';
 import '../../core/hydration/hydration_store.dart';
+import '../../core/purchases/premium_sync.dart';
+import '../../core/purchases/purchase_gateway.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/assets/qw_assets.dart';
 import '../../shared/widgets/qw_asset_icon.dart';
@@ -15,8 +18,72 @@ Future<void> showPremiumSheet(BuildContext context) {
   );
 }
 
-class PremiumSheet extends StatelessWidget {
+class PremiumSheet extends StatefulWidget {
   const PremiumSheet({super.key});
+
+  @override
+  State<PremiumSheet> createState() => _PremiumSheetState();
+}
+
+class _PremiumSheetState extends State<PremiumSheet> {
+  bool _busy = false;
+  ProductOffer? _offer;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadOffer();
+  }
+
+  Future<void> _loadOffer() async {
+    final offer = await PremiumSync.loadOffer();
+    if (!mounted) return;
+    setState(() => _offer = offer);
+  }
+
+  Future<void> _purchase() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final l10n = AppLocalizations.of(context);
+    try {
+      final outcome = await PremiumSync.purchaseLifetime();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_toastFor(outcome, l10n, restore: false))),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _restore() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final l10n = AppLocalizations.of(context);
+    try {
+      final outcome = await PremiumSync.restoreLifetime();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_toastFor(outcome, l10n, restore: true))),
+      );
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  String _toastFor(
+    PurchaseOutcome outcome,
+    AppLocalizations l10n, {
+    required bool restore,
+  }) {
+    return switch (outcome) {
+      PurchaseOutcome.success =>
+        restore ? l10n.premiumRestoreSuccess : l10n.premiumPurchaseSuccess,
+      PurchaseOutcome.canceled => l10n.premiumPurchaseCanceled,
+      PurchaseOutcome.unavailable => l10n.premiumStoreUnavailable,
+      PurchaseOutcome.error => l10n.premiumPurchaseError,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +92,9 @@ class PremiumSheet extends StatelessWidget {
       listenable: store,
       builder: (context, _) {
         final l10n = AppLocalizations.of(context);
-        final preview = store.premiumPreview;
+        final premium = store.isPremium;
         final bottom = MediaQuery.paddingOf(context).bottom;
+        final price = _offer?.priceLabel;
 
         return Padding(
           padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + bottom),
@@ -70,9 +138,12 @@ class PremiumSheet extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            preview ? l10n.premiumActive : l10n.premiumInactive,
+                            premium
+                                ? l10n.premiumUnlockedStatus
+                                : l10n.premiumInactive,
                             style: TextStyle(
-                              color: preview ? QwColors.primary : QwColors.muted,
+                              color:
+                                  premium ? QwColors.primary : QwColors.muted,
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
                             ),
@@ -93,7 +164,10 @@ class PremiumSheet extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                _Perk(icon: Icons.auto_awesome_rounded, label: l10n.premiumPerkRecap),
+                _Perk(
+                  icon: Icons.auto_awesome_rounded,
+                  label: l10n.premiumPerkRecap,
+                ),
                 _Perk(
                   icon: Icons.pets_rounded,
                   label: l10n.premiumPerkCharacters,
@@ -103,27 +177,66 @@ class PremiumSheet extends StatelessWidget {
                   label: l10n.premiumPerkReminders,
                 ),
                 const SizedBox(height: 18),
-                SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    key: const ValueKey('premium-preview-toggle'),
-                    onPressed: () => store.setPremiumPreview(!preview),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: QwColors.primary,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(18),
+                if (!store.premiumUnlocked) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      key: const ValueKey('premium-purchase-button'),
+                      onPressed: _busy ? null : _purchase,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: QwColors.primary,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                      ),
+                      child: Text(
+                        price == null
+                            ? l10n.premiumBuyLifetime
+                            : l10n.premiumBuyLifetimePrice(price),
+                        style: const TextStyle(fontWeight: FontWeight.w800),
                       ),
                     ),
-                    child: Text(
-                      preview
-                          ? l10n.premiumDisablePreview
-                          : l10n.premiumEnablePreview,
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton(
+                      key: const ValueKey('premium-restore-button'),
+                      onPressed: _busy ? null : _restore,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: QwColors.primaryDeep,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                      ),
+                      child: Text(
+                        l10n.premiumRestore,
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
                     ),
                   ),
-                ),
+                ],
+                if (kDebugMode) ...[
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: TextButton(
+                      key: const ValueKey('premium-preview-toggle'),
+                      onPressed: _busy
+                          ? null
+                          : () => store.setPremiumPreview(!store.premiumPreview),
+                      child: Text(
+                        store.premiumPreview
+                            ? l10n.premiumDisablePreview
+                            : l10n.premiumEnablePreview,
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

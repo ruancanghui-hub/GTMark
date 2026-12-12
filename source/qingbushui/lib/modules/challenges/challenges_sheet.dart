@@ -74,7 +74,7 @@ class ChallengesSheet extends StatelessWidget {
                   ),
                 ),
               ),
-              if (!store.premiumPreview)
+              if (!store.isPremium)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
                   child: TextButton.icon(

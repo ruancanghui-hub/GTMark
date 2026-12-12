@@ -284,15 +284,31 @@ class AppLocalizations {
       isZh ? '竞品有，本版跳过' : 'Competitor feature, skipped in this build';
   String get premiumTitle => isZh ? '轻补水高级版' : 'Qing Water Premium';
   String get premiumActive => isZh ? '预览已开启' : 'Preview on';
-  String get premiumInactive => isZh ? '即将推出' : 'Coming soon';
+  String get premiumUnlockedStatus => isZh ? '已解锁' : 'Unlocked';
+  String get premiumInactive => isZh ? '一次购买，永久解锁' : 'One-time unlock';
   String get premiumBody => isZh
-      ? '高级版将带来更深回顾、更多角色与更聪明的提醒。现在可本地预览界面，正式内购留到后续版本。'
-      : 'Premium will add deeper recaps, more characters, and smarter reminders. Preview the UI locally now; real IAP comes later.';
+      ? '一次购买永久解锁：更深回顾、更多角色与更聪明的提醒。也可在调试构建中本地预览。'
+      : 'One-time purchase unlocks deeper recaps, more characters, and smarter reminders. Debug builds can still preview locally.';
   String get premiumPerkRecap => isZh ? '完整日终 / 月回顾' : 'Full day & month recaps';
   String get premiumPerkCharacters =>
       isZh ? '更多可解锁角色' : 'More unlockable characters';
   String get premiumPerkReminders =>
       isZh ? '智能提醒节奏' : 'Smarter reminder pacing';
+  String get premiumBuyLifetime => isZh ? '购买终身高级版' : 'Buy lifetime Premium';
+  String premiumBuyLifetimePrice(String price) =>
+      isZh ? '购买终身高级版 · $price' : 'Buy lifetime Premium · $price';
+  String get premiumRestore => isZh ? '恢复购买' : 'Restore purchases';
+  String get premiumPurchaseSuccess =>
+      isZh ? '高级版已解锁' : 'Premium unlocked';
+  String get premiumRestoreSuccess =>
+      isZh ? '已恢复高级版' : 'Premium restored';
+  String get premiumPurchaseCanceled =>
+      isZh ? '已取消购买' : 'Purchase canceled';
+  String get premiumStoreUnavailable => isZh
+      ? '商店暂不可用，请稍后重试或检查商品配置'
+      : 'Store unavailable. Try again later or check product setup.';
+  String get premiumPurchaseError =>
+      isZh ? '购买失败，请稍后重试' : 'Purchase failed. Please try again.';
   String get premiumEnablePreview => isZh ? '开启本地预览' : 'Enable local preview';
   String get premiumDisablePreview => isZh ? '关闭预览' : 'Turn off preview';
   String get sendFeedback => isZh ? '发送反馈' : 'Send feedback';

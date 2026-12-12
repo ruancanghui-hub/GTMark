@@ -34,6 +34,7 @@ class HydrationStore extends ChangeNotifier {
   Set<String> _unlockedCharacterIds = {CharacterCatalog.hero.id};
   List<CustomDrink> _customDrinks = [];
   bool _premiumPreview = false;
+  bool _premiumUnlocked = false;
   bool _appleHealthEnabled = false;
 
   UserProfile? get profile => _profile;
@@ -47,8 +48,14 @@ class HydrationStore extends ChangeNotifier {
       Set<String>.unmodifiable(_unlockedCharacterIds);
   List<CustomDrink> get customDrinks => List.unmodifiable(_customDrinks);
 
-  /// Local preview flag only — no StoreKit / Play Billing yet (P2).
+  /// Debug/local preview flag (kept for QA without StoreKit).
   bool get premiumPreview => _premiumPreview;
+
+  /// True after a successful lifetime purchase / restore.
+  bool get premiumUnlocked => _premiumUnlocked;
+
+  /// Entitlement used by UI gates.
+  bool get isPremium => _premiumUnlocked || _premiumPreview;
 
   /// When true, new intakes are written to Apple Health / Health Connect.
   bool get appleHealthEnabled => _appleHealthEnabled;
@@ -142,6 +149,7 @@ class HydrationStore extends ChangeNotifier {
       ...unlocked,
     };
     _premiumPreview = p.getBool('premiumPreview') ?? false;
+    _premiumUnlocked = p.getBool('premiumUnlocked') ?? false;
     _appleHealthEnabled = p.getBool('appleHealthEnabled') ?? false;
     await _syncChallengeUnlocks(persist: true);
     notifyListeners();
@@ -334,6 +342,12 @@ class HydrationStore extends ChangeNotifier {
   Future<void> setPremiumPreview(bool enabled) async {
     _premiumPreview = enabled;
     await _prefs!.setBool('premiumPreview', enabled);
+    notifyListeners();
+  }
+
+  Future<void> setPremiumUnlocked(bool enabled) async {
+    _premiumUnlocked = enabled;
+    await _prefs!.setBool('premiumUnlocked', enabled);
     notifyListeners();
   }
 
