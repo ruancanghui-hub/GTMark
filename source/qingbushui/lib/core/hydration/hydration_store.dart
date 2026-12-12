@@ -8,6 +8,7 @@ import '../../l10n/app_locale.dart';
 import '../challenges/challenge_catalog.dart';
 import '../challenges/challenge_progress.dart';
 import '../characters/character_catalog.dart';
+import '../health/apple_health_sync.dart';
 import 'models.dart';
 import 'stats_service.dart';
 
@@ -33,6 +34,7 @@ class HydrationStore extends ChangeNotifier {
   Set<String> _unlockedCharacterIds = {CharacterCatalog.hero.id};
   List<CustomDrink> _customDrinks = [];
   bool _premiumPreview = false;
+  bool _appleHealthEnabled = false;
 
   UserProfile? get profile => _profile;
   List<IntakeRecord> get records => List.unmodifiable(_records);
@@ -47,6 +49,9 @@ class HydrationStore extends ChangeNotifier {
 
   /// Local preview flag only — no StoreKit / Play Billing yet (P2).
   bool get premiumPreview => _premiumPreview;
+
+  /// When true, new intakes are written to Apple Health / Health Connect.
+  bool get appleHealthEnabled => _appleHealthEnabled;
 
   bool isCharacterUnlocked(String id) => _unlockedCharacterIds.contains(id);
 
@@ -137,6 +142,7 @@ class HydrationStore extends ChangeNotifier {
       ...unlocked,
     };
     _premiumPreview = p.getBool('premiumPreview') ?? false;
+    _appleHealthEnabled = p.getBool('appleHealthEnabled') ?? false;
     await _syncChallengeUnlocks(persist: true);
     notifyListeners();
   }
@@ -203,6 +209,7 @@ class HydrationStore extends ChangeNotifier {
     await _prefs!.setInt('lastDrinkVolumeMl', volumeMl);
     await _persistRecords();
     await _syncChallengeUnlocks();
+    AppleHealthSync.enqueueWrite(record);
     notifyListeners();
   }
 
@@ -327,6 +334,12 @@ class HydrationStore extends ChangeNotifier {
   Future<void> setPremiumPreview(bool enabled) async {
     _premiumPreview = enabled;
     await _prefs!.setBool('premiumPreview', enabled);
+    notifyListeners();
+  }
+
+  Future<void> setAppleHealthEnabled(bool enabled) async {
+    _appleHealthEnabled = enabled;
+    await _prefs!.setBool('appleHealthEnabled', enabled);
     notifyListeners();
   }
 

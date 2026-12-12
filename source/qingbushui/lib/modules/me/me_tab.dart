@@ -93,6 +93,16 @@ class _MeTabState extends State<MeTab> {
           () => Modular.to.pushNamed('/reminders/mute'),
         ),
         _tile(
+          QwAssets.settingRecalculate,
+          l10n.appleHealthTitle,
+          () => Modular.to.pushNamed('/health/'),
+          subtitle: Text(
+            _store.appleHealthEnabled
+                ? l10n.appleHealthOnSubtitle
+                : l10n.appleHealthOffSubtitle,
+          ),
+        ),
+        _tile(
           QwAssets.navInsights,
           l10n.tipsTitle,
           () => Modular.to.pushNamed('/settings/tips'),

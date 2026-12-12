@@ -41,7 +41,7 @@
 
 ### P2
 
-- Apple Watch、Health
+- [x] Apple Health / Health Connect 写入同步（手表经健康 App 可见；无独立 watchOS）
 - [x] 完整日终/月回顾（日终弹层 + Progress 日历月概览）
 - [x] 智能提醒（进度感知文案 + 记录后重排）
 - 多语言扩展、正式 IAP

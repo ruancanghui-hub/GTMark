@@ -349,6 +349,20 @@ class AppLocalizations {
   String get smartPacingNote => isZh
       ? '智能节奏：达标或领先时，提醒文案会更轻柔；每次记录后自动更新。'
       : 'Smart pacing: reminder copy softens when you are ahead or at goal, and updates after each log.';
+  String get appleHealthTitle => isZh ? 'Apple 健康' : 'Apple Health';
+  String get appleHealthSync => isZh ? '同步补水记录' : 'Sync water logs';
+  String get appleHealthOnSubtitle => isZh ? '已开启写入' : 'Writing enabled';
+  String get appleHealthOffSubtitle => isZh ? '未连接' : 'Not connected';
+  String get appleHealthBody => isZh
+      ? '开启后，每次在轻补水记录的饮水量会写入 Apple 健康（及 Android Health Connect）的饮水量。手表可从健康 App 读取这些数据。当前版本只写入，不从健康导入。'
+      : 'When on, each Qing Water log is written as dietary water to Apple Health (and Android Health Connect). Apple Watch can read it from the Health app. This version writes only; it does not import from Health.';
+  String get appleHealthEnabledToast =>
+      isZh ? '已开启健康同步' : 'Health sync enabled';
+  String get appleHealthDeniedToast => isZh
+      ? '未能取得健康写入权限，请在系统设置中允许'
+      : 'Could not get Health write access. Allow it in system Settings.';
+  String get appleHealthDisabledToast =>
+      isZh ? '已关闭健康同步' : 'Health sync turned off';
   String get editTime => isZh ? '编辑时间' : 'Edit time';
 
   String dailyRemindersStatus(int count, bool permitted, bool enabled) {

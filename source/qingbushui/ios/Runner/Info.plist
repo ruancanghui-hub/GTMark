@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Qing Water uses Apple Health to optionally share your logged water intake so it can appear alongside other wellness data and on Apple Watch.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Qing Water writes the water you log in the app to Apple Health so your hydration history stays in one place.</string>
 	<key>io.flutter.embedded_views_preview</key>
 	<true/>
 	<key>LSRequiresIPhoneOS</key>

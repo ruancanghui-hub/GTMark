@@ -57,18 +57,22 @@ You may:
 - Manage notification permission in system settings
 - **Uninstall the app** to delete all local data
 
-## 7. Health content
+## 7. Apple Health / Health Connect (optional)
+
+If you turn on Health sync in Settings, Qing Water may write the water volumes you log to **Apple Health** (iOS) or **Health Connect** (Android). We request write access for dietary water / hydration only. We do **not** sell this data. You can turn sync off anytime in the app or revoke access in system Health / Health Connect settings. Data already written remains under those platforms’ controls.
+
+## 8. Health content
 
 Tips and articles are for general habit education only and are **not** medical advice. Consult a professional for health concerns.
 
-## 8. Children’s privacy
+## 9. Children’s privacy
 
 The App is intended for general audiences. Contact us if you believe a child provided information without guardian consent.
 
-## 9. Policy updates
+## 10. Policy updates
 
 We may update this policy. Material changes will be reflected by updating the date in this file and/or in-app notices.
 
-## 10. Contact
+## 11. Contact
 
 Use in-app Feedback or the developer’s public email for questions about this policy.
