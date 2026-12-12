@@ -9,6 +9,7 @@ import '../../core/hydration/hydration_store.dart';
 import '../../core/hydration/models.dart';
 import '../../core/hydration/volume_format.dart';
 import '../../core/reminders/reminder_notifications.dart';
+import '../premium/premium_sheet.dart';
 import '../../shared/assets/qw_assets.dart';
 import '../../shared/widgets/qw_asset_icon.dart';
 import '../../shared/widgets/qw_main_tab_layout.dart';
@@ -49,6 +50,14 @@ class _MeTabState extends State<MeTab> {
     final list = ListView(
       children: [
         _tile(QwAssets.settingFeedback, l10n.feedback, _openFeedback),
+        _tile(
+          QwAssets.removeAds,
+          l10n.premiumTitle,
+          () => showPremiumSheet(context),
+          subtitle: Text(
+            _store.premiumPreview ? l10n.premiumActive : l10n.premiumInactive,
+          ),
+        ),
         _tile(
           QwAssets.settingUnit,
           l10n.unit,

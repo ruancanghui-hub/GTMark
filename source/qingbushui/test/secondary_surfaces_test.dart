@@ -43,6 +43,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Me'), findsWidgets);
+    expect(find.text('Qing Water Premium'), findsOneWidget);
     expect(find.text('Unit'), findsOneWidget);
 
     await tester.pumpWidget(l10nTestApp(ReminderSettingsPage()));

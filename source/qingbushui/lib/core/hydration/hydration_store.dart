@@ -32,6 +32,7 @@ class HydrationStore extends ChangeNotifier {
   ReminderPrefs _reminders = const ReminderPrefs();
   Set<String> _unlockedCharacterIds = {CharacterCatalog.hero.id};
   List<CustomDrink> _customDrinks = [];
+  bool _premiumPreview = false;
 
   UserProfile? get profile => _profile;
   List<IntakeRecord> get records => List.unmodifiable(_records);
@@ -43,6 +44,9 @@ class HydrationStore extends ChangeNotifier {
   Set<String> get unlockedCharacterIds =>
       Set<String>.unmodifiable(_unlockedCharacterIds);
   List<CustomDrink> get customDrinks => List.unmodifiable(_customDrinks);
+
+  /// Local preview flag only — no StoreKit / Play Billing yet (P2).
+  bool get premiumPreview => _premiumPreview;
 
   bool isCharacterUnlocked(String id) => _unlockedCharacterIds.contains(id);
 
@@ -132,6 +136,7 @@ class HydrationStore extends ChangeNotifier {
       CharacterCatalog.hero.id,
       ...unlocked,
     };
+    _premiumPreview = p.getBool('premiumPreview') ?? false;
     await _syncChallengeUnlocks(persist: true);
     notifyListeners();
   }
@@ -316,6 +321,12 @@ class HydrationStore extends ChangeNotifier {
     _locale = locale;
     await _prefs!.setString('locale', locale.code);
     localeListenable.value++;
+    notifyListeners();
+  }
+
+  Future<void> setPremiumPreview(bool enabled) async {
+    _premiumPreview = enabled;
+    await _prefs!.setBool('premiumPreview', enabled);
     notifyListeners();
   }
 

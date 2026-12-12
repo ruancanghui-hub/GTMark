@@ -6,6 +6,7 @@ import '../../core/challenges/challenge_progress.dart';
 import '../../core/characters/character_catalog.dart';
 import '../../core/hydration/hydration_store.dart';
 import '../../l10n/app_localizations.dart';
+import '../premium/premium_sheet.dart';
 
 Future<void> showChallengesSheet(BuildContext context) {
   return showModalBottomSheet<void>(
@@ -63,7 +64,7 @@ class ChallengesSheet extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(22, 0, 22, 12),
+                padding: const EdgeInsets.fromLTRB(22, 0, 22, 4),
                 child: Text(
                   l10n.challengesHint,
                   style: const TextStyle(
@@ -73,6 +74,20 @@ class ChallengesSheet extends StatelessWidget {
                   ),
                 ),
               ),
+              if (!store.premiumPreview)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+                  child: TextButton.icon(
+                    key: const ValueKey('challenges-premium-hook'),
+                    onPressed: () => showPremiumSheet(context),
+                    icon: const Icon(Icons.workspace_premium_rounded, size: 18),
+                    label: Text(l10n.premiumTitle),
+                    style: TextButton.styleFrom(
+                      foregroundColor: QwColors.primary,
+                      textStyle: const TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ),
               Expanded(
                 child: ListView.separated(
                   padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),

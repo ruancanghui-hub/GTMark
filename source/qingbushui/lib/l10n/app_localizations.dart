@@ -268,6 +268,19 @@ class AppLocalizations {
   String get removeAds => isZh ? '去广告' : 'Remove Ads';
   String get removeAdsNote =>
       isZh ? '竞品有，本版跳过' : 'Competitor feature, skipped in this build';
+  String get premiumTitle => isZh ? '轻补水高级版' : 'Qing Water Premium';
+  String get premiumActive => isZh ? '预览已开启' : 'Preview on';
+  String get premiumInactive => isZh ? '即将推出' : 'Coming soon';
+  String get premiumBody => isZh
+      ? '高级版将带来更深回顾、更多角色与更聪明的提醒。现在可本地预览界面，正式内购留到后续版本。'
+      : 'Premium will add deeper recaps, more characters, and smarter reminders. Preview the UI locally now; real IAP comes later.';
+  String get premiumPerkRecap => isZh ? '完整日终 / 月回顾' : 'Full day & month recaps';
+  String get premiumPerkCharacters =>
+      isZh ? '更多可解锁角色' : 'More unlockable characters';
+  String get premiumPerkReminders =>
+      isZh ? '智能提醒节奏' : 'Smarter reminder pacing';
+  String get premiumEnablePreview => isZh ? '开启本地预览' : 'Enable local preview';
+  String get premiumDisablePreview => isZh ? '关闭预览' : 'Turn off preview';
   String get sendFeedback => isZh ? '发送反馈' : 'Send feedback';
   String get feedbackHint => isZh ? '告诉我们你的想法…' : 'Tell us what you think…';
   String get feedbackEmpty => isZh ? '请先输入反馈内容' : 'Please enter feedback first';
