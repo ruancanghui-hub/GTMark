@@ -40,6 +40,22 @@ void main() {
       expect(next.sipUntil, isNull);
       expect(next.celebrateUntil, isNull);
     });
+
+    test('clears sip and celebrate when progress decreases', () {
+      final active = CharacterMotionClock(
+        sipUntil: now.add(const Duration(seconds: 1)),
+        celebrateUntil: now.add(const Duration(seconds: 2)),
+      );
+
+      final next = active.onProgressChanged(
+        previous: 1.0,
+        next: 0.4,
+        now: now,
+      );
+
+      expect(next.sipUntil, isNull);
+      expect(next.celebrateUntil, isNull);
+    });
   });
 
   group('resolveCharacterMotionPhase', () {

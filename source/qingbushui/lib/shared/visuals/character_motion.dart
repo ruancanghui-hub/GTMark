@@ -37,11 +37,18 @@ class CharacterMotionClock {
     var sip = sipUntil;
     var celebrate = celebrateUntil;
 
+    if (curr + CharacterMotionConfig.progressEpsilon < prev) {
+      // Intake deleted/edited downward — drop transient feedback for the old level.
+      return const CharacterMotionClock();
+    }
+
     if (curr > prev + CharacterMotionConfig.progressEpsilon) {
       sip = now.add(CharacterMotionConfig.sipDuration);
     }
     if (prev < 1.0 && curr >= 1.0) {
       celebrate = now.add(CharacterMotionConfig.celebrateDuration);
+    } else if (curr < 1.0) {
+      celebrate = null;
     }
 
     return CharacterMotionClock(sipUntil: sip, celebrateUntil: celebrate);

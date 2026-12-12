@@ -119,6 +119,41 @@ void main() {
     expect(find.textContaining('oz'), findsNothing);
   });
 
+  testWidgets('Today shows day recap after crossing goal during session', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    SharedPreferences.setMockInitialValues({});
+    await HydrationStore.init();
+    await HydrationStore.of().saveProfile(
+      const UserProfile(
+        weightKg: 60,
+        activityLevel: ActivityLevel.medium,
+        dailyGoalMl: 500,
+        onboardingDone: true,
+      ),
+    );
+
+    await pumpL10nApp(tester, Scaffold(body: HomeTab(onNavTap: (_) {})));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('day-recap-dialog')), findsNothing);
+
+    await HydrationStore.of().addIntake(
+      drinkType: DrinkType.water,
+      volumeMl: 500,
+      at: DateTime.now(),
+    );
+    // Sip/celebrate wave tickers may still be running — avoid pumpAndSettle.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(find.byKey(const ValueKey('day-recap-dialog')), findsOneWidget);
+  });
+
   testWidgets('Today shows richer day recap when goal is met', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;

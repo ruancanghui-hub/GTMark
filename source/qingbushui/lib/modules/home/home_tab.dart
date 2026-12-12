@@ -28,13 +28,14 @@ class HomeTab extends StatefulWidget {
 
 class _HomeTabState extends State<HomeTab> {
   late final HydrationStore _store;
-  bool _recapScheduled = false;
+  bool _recapShowing = false;
 
   @override
   void initState() {
     super.initState();
     _store = HydrationStore.of();
     _store.addListener(_onChange);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowDayRecap());
   }
 
   @override
@@ -43,18 +44,13 @@ class _HomeTabState extends State<HomeTab> {
     super.dispose();
   }
 
-  void _onChange() => setState(() {});
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_recapScheduled) return;
-    _recapScheduled = true;
+  void _onChange() {
+    setState(() {});
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowDayRecap());
   }
 
   Future<void> _maybeShowDayRecap() async {
-    if (!mounted) return;
+    if (!mounted || _recapShowing) return;
     final now = DateTime.now();
     final dayKey = now.toIso8601String().substring(0, 10);
     final goal = _store.profile?.dailyGoalMl ?? VolumeFormat.mlFromOz(60);
@@ -64,17 +60,24 @@ class _HomeTabState extends State<HomeTab> {
     if (pct < 100) return;
     if (_store.hasShownDayRecap(dayKey)) return;
     if (!mounted) return;
-    await _store.markDayRecapShown(dayKey);
-    if (!mounted) return;
+
+    _recapShowing = true;
     final streak = _store.stats.streakDays(_store.records, goal, now);
     final topDrink = _store.stats.topDrinkForDay(_store.records, now);
-    await showDayRecapDialog(
-      context,
-      percent: pct,
-      drankMl: drank,
-      streakDays: streak,
-      topDrink: topDrink,
-    );
+    try {
+      await showDayRecapDialog(
+        context,
+        percent: pct,
+        drankMl: drank,
+        streakDays: streak,
+        topDrink: topDrink,
+      );
+      if (mounted) {
+        await _store.markDayRecapShown(dayKey);
+      }
+    } finally {
+      _recapShowing = false;
+    }
   }
 
   Future<void> _quickAddOz(double oz) async {
