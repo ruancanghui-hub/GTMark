@@ -22,6 +22,7 @@ class InsightsTab extends StatelessWidget {
         InsightArticle.avoidMistakes,
         InsightArticle.bestTimes,
         InsightArticle.replaceBeverages,
+        InsightArticle.exerciseHydration,
       ],
     ),
     (
@@ -31,6 +32,7 @@ class InsightsTab extends StatelessWidget {
         InsightArticle.skinBenefits,
         InsightArticle.wrinkleSchedule,
         InsightArticle.glowingSkin,
+        InsightArticle.seasonalSkinCare,
       ],
     ),
     (
@@ -40,6 +42,7 @@ class InsightsTab extends StatelessWidget {
         InsightArticle.sleepHydration,
         InsightArticle.alcoholBalance,
         InsightArticle.dailyRitual,
+        InsightArticle.stressAndWater,
       ],
     ),
   ];

@@ -36,6 +36,13 @@ void main() {
       findsOneWidget,
     );
     expect(_assetImage(QwAssets.insightReplaceBeverages), findsOneWidget);
+    await tester.drag(find.byType(ListView).at(1), const Offset(-220, 0));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('insight-cover-exerciseHydration')),
+      findsOneWidget,
+    );
+    expect(_assetImage(QwAssets.insightExerciseHydration), findsOneWidget);
   });
 
   testWidgets('insight cards open readable details', (tester) async {

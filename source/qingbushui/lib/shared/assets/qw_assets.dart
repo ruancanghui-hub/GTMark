@@ -61,6 +61,12 @@ class QwAssets {
       'assets/qw_crystal/insight_covers/alcohol_balance.png';
   static const insightDailyRitual =
       'assets/qw_crystal/insight_covers/daily_ritual.png';
+  static const insightExerciseHydration =
+      'assets/qw_crystal/insight_covers/exercise_hydration.png';
+  static const insightSeasonalSkinCare =
+      'assets/qw_crystal/insight_covers/seasonal_skin_care.png';
+  static const insightStressAndWater =
+      'assets/qw_crystal/insight_covers/stress_and_water.png';
 
   static const homeHeroBottle =
       'assets/qw_crystal/generated_icons/home_hero_bottle.png';
@@ -131,18 +137,24 @@ class QwAssets {
         return insightBestTimes;
       case InsightArticle.replaceBeverages:
         return insightReplaceBeverages;
+      case InsightArticle.exerciseHydration:
+        return insightExerciseHydration;
       case InsightArticle.skinBenefits:
         return insightSkinBenefits;
       case InsightArticle.wrinkleSchedule:
         return insightWrinkleSchedule;
       case InsightArticle.glowingSkin:
         return insightGlowingSkin;
+      case InsightArticle.seasonalSkinCare:
+        return insightSeasonalSkinCare;
       case InsightArticle.sleepHydration:
         return insightSleepHydration;
       case InsightArticle.alcoholBalance:
         return insightAlcoholBalance;
       case InsightArticle.dailyRitual:
         return insightDailyRitual;
+      case InsightArticle.stressAndWater:
+        return insightStressAndWater;
     }
   }
 }

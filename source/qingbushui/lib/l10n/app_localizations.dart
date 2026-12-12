@@ -383,18 +383,24 @@ class AppLocalizations {
         return isZh ? '最佳饮水时间' : 'Best Times to Drink Water';
       case InsightArticle.replaceBeverages:
         return isZh ? '用水替代其他饮品' : 'Replace Beverages with Water';
+      case InsightArticle.exerciseHydration:
+        return isZh ? '运动前后怎么补水' : 'Hydrate Around Exercise';
       case InsightArticle.skinBenefits:
         return isZh ? '饮水对皮肤的益处' : 'Benefits of Drinking Water for Skin';
       case InsightArticle.wrinkleSchedule:
         return isZh ? '抗皱饮水时间表' : 'Drinking Schedule for Wrinkle-Free Skin';
       case InsightArticle.glowingSkin:
         return isZh ? '焕亮肌肤秘诀' : 'Miracle Glowing Skin';
+      case InsightArticle.seasonalSkinCare:
+        return isZh ? '换季时的补水护肤' : 'Seasonal Skin Hydration';
       case InsightArticle.sleepHydration:
         return isZh ? '睡眠与补水' : 'Sleep and Hydration';
       case InsightArticle.alcoholBalance:
         return isZh ? '酒精与水平衡' : 'Alcohol vs Water Balance';
       case InsightArticle.dailyRitual:
         return isZh ? '每日补水仪式' : 'Daily Hydration Ritual';
+      case InsightArticle.stressAndWater:
+        return isZh ? '压力大时别忘喝水' : 'Water When You Feel Stressed';
     }
   }
 
@@ -412,6 +418,10 @@ class AppLocalizations {
         return isZh
             ? '先从每天少喝一种含糖饮料、多喝一杯水开始。茶、咖啡、果汁照常记录，补水数据才真实。'
             : 'Swap one sweet drink for water each day first. Keep tea, coffee, and juice in your log so your hydration picture stays honest.';
+      case InsightArticle.exerciseHydration:
+        return isZh
+            ? '运动前先喝一点，运动中小口补充，结束后再补回。大汗或炎热天可适当提高目标。'
+            : 'Sip a little before you move, take small drinks during longer sessions, then refill after. Hot or heavy-sweat days may need a higher goal.';
       case InsightArticle.skinBenefits:
         return isZh
             ? '充足饮水有助于皮肤舒适与弹性，配合睡眠、防晒和规律作息效果更好，但不是万能药。'
@@ -424,6 +434,10 @@ class AppLocalizations {
         return isZh
             ? '健康光泽来自坚持：足量饮水、规律饮食、充足睡眠和皮肤防护。记录一周，观察自己的规律。'
             : 'Healthy glow usually comes from consistency: enough water, regular meals, sleep, and skin protection. Track your routine for a week and look for patterns.';
+      case InsightArticle.seasonalSkinCare:
+        return isZh
+            ? '干燥季节多注意室内加湿与稳定饮水；湿热季节别用冰饮猛灌替代规律小口喝。'
+            : 'In dry seasons, pair steady water with indoor humidity. In hot humid weather, prefer regular sips over icy catch-up gulps.';
       case InsightArticle.sleepHydration:
         return isZh
             ? '白天多喝、睡前减量。若晨起口渴，可回顾咖啡因、室温和晚间咸食。'
@@ -436,6 +450,10 @@ class AppLocalizations {
         return isZh
             ? '把喝水融入已有习惯：起床、开始工作、午餐、下午休息、晚间放松。'
             : 'Pair water with habits you already do: wake up, first work session, lunch, afternoon reset, and evening wind-down.';
+      case InsightArticle.stressAndWater:
+        return isZh
+            ? '紧张忙碌时最容易忘喝水。把水杯放在显眼处，并给忙碌时段加一次轻提醒。'
+            : 'Busy, stressed days are when water is easiest to forget. Keep a bottle visible and add one gentle reminder for your busiest block.';
     }
   }
 
@@ -535,6 +553,36 @@ class AppLocalizations {
               ? '参考：CDC 健康饮品建议。'
               : 'Source: CDC healthier drink guidance.',
         );
+      case InsightArticle.exerciseHydration:
+        return InsightContent(
+          summary: isZh
+              ? '运动补水重在节奏：提前一点、过程中小口、结束后补回，而不是一次性灌很多。'
+              : 'Exercise hydration is about rhythm: a little before, small sips during, and a refill after—not one huge gulp.',
+          takeaways: isZh
+              ? ['开练前先喝一点', '较长训练中途小口补', '大汗或炎热天可提高当日目标']
+              : [
+                  'Sip before you start',
+                  'Take small drinks during longer sessions',
+                  'Raise the day’s goal after heavy sweat or heat',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '训练前后' : 'Before and after',
+              body: isZh
+                  ? '开始前喝一小杯，有助于避免一上来就口渴。结束后继续补水并记录，方便对照训练强度。'
+                  : 'A small drink before you start helps you avoid arriving thirsty. Keep refilling after and log it so intensity and intake stay comparable.',
+            ),
+            InsightContentSection(
+              title: isZh ? '听身体，不硬扛' : 'Listen without overdoing it',
+              body: isZh
+                  ? '口渴、头晕或异常疲劳时先停下来补水休息。若有特殊运动计划或健康状况，应遵循专业建议。'
+                  : 'Pause for water and rest if you feel thirsty, dizzy, or unusually fatigued. Follow clinical or coaching advice for specialized training plans.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：ACS 运动补水常识、Mayo Clinic 饮水建议。'
+              : 'Sources: ACS exercise fluid guidance; Mayo Clinic water intake advice.',
+        );
       case InsightArticle.skinBenefits:
         return InsightContent(
           summary: isZh
@@ -625,6 +673,36 @@ class AppLocalizations {
               ? '参考：Harvard Health 健康习惯建议。'
               : 'Source: Harvard Health healthy-habit guidance.',
         );
+      case InsightArticle.seasonalSkinCare:
+        return InsightContent(
+          summary: isZh
+              ? '换季时皮肤更容易干或出油，稳定饮水比临时猛补更有效。'
+              : 'Season changes often make skin feel drier or oilier; steady water habits help more than sudden catch-up.',
+          takeaways: isZh
+              ? ['干燥季配合加湿', '湿热季坚持小口喝', '护肤与饮水一起看']
+              : [
+                  'Add humidity in dry seasons',
+                  'Keep small sips in hot humid weather',
+                  'Treat skincare and water as a pair',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '干燥季节' : 'Dry seasons',
+              body: isZh
+                  ? '暖气或干燥空气会带走水分。把水杯放在桌面，并考虑适度加湿，减少皮肤紧绷感。'
+                  : 'Heating and dry air pull moisture away. Keep a bottle at your desk and consider light humidifying to ease tightness.',
+            ),
+            InsightContentSection(
+              title: isZh ? '湿热季节' : 'Hot, humid seasons',
+              body: isZh
+                  ? '出汗多时更需要规律补水。冰饮可以，但不要用一次猛灌代替分散小口。'
+                  : 'More sweat means a steadier refill plan. Cold drinks are fine, but scattered sips beat one huge catch-up.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：Mayo Clinic 与 Harvard Health 关于环境与饮水的建议。'
+              : 'Sources: Mayo Clinic and Harvard Health guidance on environment and hydration.',
+        );
       case InsightArticle.sleepHydration:
         return InsightContent(
           summary: isZh
@@ -714,6 +792,36 @@ class AppLocalizations {
           sourceNote: isZh
               ? '参考：CDC 健康饮品建议、Harvard Health 补水建议。'
               : 'Sources: CDC healthier drink guidance; Harvard Health hydration advice.',
+        );
+      case InsightArticle.stressAndWater:
+        return InsightContent(
+          summary: isZh
+              ? '压力大时大脑会忽略口渴信号，把喝水做成“看得见”的小动作更可靠。'
+              : 'Under stress, thirst cues are easy to miss—make water a visible, tiny action instead of relying on willpower.',
+          takeaways: isZh
+              ? ['水杯放在视线内', '忙碌时段加一次轻提醒', '先喝一口再回消息']
+              : [
+                  'Keep a bottle in sight',
+                  'Add one gentle reminder for busy blocks',
+                  'Take a sip before diving back into messages',
+                ],
+          sections: [
+            InsightContentSection(
+              title: isZh ? '降低启动成本' : 'Lower the start cost',
+              body: isZh
+                  ? '忙乱时最难的是想起来。把杯子放在键盘旁或包里固定位置，比依赖记忆更有效。'
+                  : 'Remembering is the hard part on busy days. A bottle by the keyboard or in a fixed bag pocket beats relying on memory.',
+            ),
+            InsightContentSection(
+              title: isZh ? '用轻提醒，不制造压力' : 'Remind gently, do not pile pressure',
+              body: isZh
+                  ? '一条温和提醒就够。目标是帮你回到节奏，而不是再增加一项“必须完成”的负担。'
+                  : 'One soft reminder is enough. The point is returning to your rhythm, not adding another must-do burden.',
+            ),
+          ],
+          sourceNote: isZh
+              ? '参考：Harvard Health 压力与日常习惯建议、CDC 健康饮品建议。'
+              : 'Sources: Harvard Health stress and habit guidance; CDC healthier drink advice.',
         );
     }
   }

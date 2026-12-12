@@ -4,12 +4,15 @@ enum InsightArticle {
   avoidMistakes,
   bestTimes,
   replaceBeverages,
+  exerciseHydration,
   skinBenefits,
   wrinkleSchedule,
   glowingSkin,
+  seasonalSkinCare,
   sleepHydration,
   alcoholBalance,
   dailyRitual,
+  stressAndWater,
 }
 
 class InsightContent {

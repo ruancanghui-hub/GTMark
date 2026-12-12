@@ -37,7 +37,7 @@
 - [x] 自定义饮品、日历日志
 - [x] iOS Home Widget（`QingWaterWidget` + App Group 同步）
 - [x] Premium 钩子 UI（本地预览开关，无正式 IAP）
-- 内容管道加料
+- [x] 内容管道加料（Tips 9→12：运动补水 / 换季护肤 / 压力饮水）
 
 ### P2
 
