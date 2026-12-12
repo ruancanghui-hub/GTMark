@@ -46,7 +46,7 @@
 - [x] 智能提醒（进度感知文案 + 记录后重排）
 - [x] 多语言扩展（中 / 英 / 日；设置页循环切换）
 - [x] 正式 IAP（终身非消耗型 `com.nightelf.qingbushui.premium.lifetime`）
-- [x] 独立 watchOS 伴侣（进度展示 + Watch 快捷加水 + WatchConnectivity；见 `docs/APPLE_WATCH.md`）
+- [x] 独立 watchOS 伴侣（进度展示 + 快捷加水 + 表盘 complication + WatchConnectivity；见 `docs/APPLE_WATCH.md`）
 
 ## 明确不做
 

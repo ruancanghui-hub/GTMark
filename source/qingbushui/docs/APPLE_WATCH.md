@@ -25,13 +25,19 @@ Keys match the Home Widget contract:
 
 Triggered on bootstrap and whenever `HydrationStore` notifies (same cadence as Home Widget).
 
-## Bundle IDs
+## Bundle IDs / App Group
 
 - iPhone: `com.nightelf.qingbushui`
 - Watch: `com.nightelf.qingbushui.watch`
+- Watch Widgets: `com.nightelf.qingbushui.watch.widgets`
+- Watch App Group (complications): `group.com.nightelf.qingbushui.watch`
 - Team: `JH8478GAY6`
 
-In Apple Developer, create the Watch App ID and enable it under the same team. Companion App Bundle ID in Watch `Info.plist` is `com.nightelf.qingbushui`.
+In Apple Developer, create the Watch App ID + Widget Extension ID, attach App Group `group.com.nightelf.qingbushui.watch` to both Watch targets. Companion App Bundle ID in Watch `Info.plist` is `com.nightelf.qingbushui`.
+
+## Complications
+
+WidgetKit accessory families (circular / corner / inline / rectangular) read the same snapshot keys from the Watch App Group. `WatchSessionModel` persists on each WCSession update and calls `WidgetCenter.reloadAllTimelines()`.
 
 ## Re-add Xcode target
 
@@ -44,6 +50,6 @@ Then open `ios/Runner.xcworkspace`, select an Apple Watch simulator paired with 
 
 ## Out of scope (this slice)
 
-- Complications / Live Activities
+- Live Activities / Smart Stack deep links
 - Independent watchOS (runs without iPhone) — `WKRunsIndependentlyOfCompanionApp` is `false`
 - Custom volume picker on Watch (fixed +250 / +500 ml)
