@@ -5,6 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../l10n/app_locale.dart';
+import '../challenges/challenge_catalog.dart';
+import '../challenges/challenge_progress.dart';
+import '../characters/character_catalog.dart';
 import 'models.dart';
 import 'stats_service.dart';
 
@@ -17,6 +20,7 @@ class HydrationStore extends ChangeNotifier {
   static HydrationStore? _instance;
 
   final StatsService stats = const StatsService();
+  final ChallengeProgress challengeProgress = const ChallengeProgress();
   final _uuid = const Uuid();
 
   UserProfile? _profile;
@@ -26,6 +30,7 @@ class HydrationStore extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.system;
   AppLocale _locale = AppLocale.zh;
   ReminderPrefs _reminders = const ReminderPrefs();
+  Set<String> _unlockedCharacterIds = {CharacterCatalog.hero.id};
 
   UserProfile? get profile => _profile;
   List<IntakeRecord> get records => List.unmodifiable(_records);
@@ -34,6 +39,19 @@ class HydrationStore extends ChangeNotifier {
   ThemeMode get themeMode => _themeMode;
   AppLocale get locale => _locale;
   ReminderPrefs get reminders => _reminders;
+  Set<String> get unlockedCharacterIds =>
+      Set<String>.unmodifiable(_unlockedCharacterIds);
+
+  bool isCharacterUnlocked(String id) => _unlockedCharacterIds.contains(id);
+
+  List<ChallengeStatus> challengeStatuses([DateTime? today]) {
+    final goal = _profile?.dailyGoalMl ?? 2000;
+    return challengeProgress.evaluateAll(
+      records: _records,
+      dailyGoalMl: goal,
+      today: today,
+    );
+  }
 
   static Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
@@ -100,6 +118,12 @@ class HydrationStore extends ChangeNotifier {
         bedtimeMinute: m['bedtimeMinute'] as int? ?? 30,
       );
     }
+    final unlocked = p.getStringList('unlockedCharacters') ?? [];
+    _unlockedCharacterIds = {
+      CharacterCatalog.hero.id,
+      ...unlocked,
+    };
+    await _syncChallengeUnlocks(persist: true);
     notifyListeners();
   }
 
@@ -162,6 +186,7 @@ class HydrationStore extends ChangeNotifier {
     _lastDrinkVolumeMl = volumeMl;
     await _prefs!.setInt('lastDrinkVolumeMl', volumeMl);
     await _persistRecords();
+    await _syncChallengeUnlocks();
     notifyListeners();
   }
 
@@ -174,6 +199,7 @@ class HydrationStore extends ChangeNotifier {
     nextRecords.sort((a, b) => b.recordedAt.compareTo(a.recordedAt));
     _records = nextRecords;
     await _persistRecords();
+    await _syncChallengeUnlocks();
     notifyListeners();
     return true;
   }
@@ -184,6 +210,7 @@ class HydrationStore extends ChangeNotifier {
 
     _records = nextRecords;
     await _persistRecords();
+    await _syncChallengeUnlocks();
     notifyListeners();
     return true;
   }
@@ -249,6 +276,26 @@ class HydrationStore extends ChangeNotifier {
 
   Future<void> markDayRecapShown(String dayKey) async {
     await _prefs!.setBool('day_recap_$dayKey', true);
+  }
+
+  Future<void> _syncChallengeUnlocks({bool persist = true}) async {
+    final statuses = challengeStatuses();
+    final next = {..._unlockedCharacterIds, CharacterCatalog.hero.id};
+    for (final status in statuses) {
+      if (!status.completed) continue;
+      final challenge = ChallengeCatalog.byId(status.challengeId);
+      if (challenge == null) continue;
+      next.add(challenge.rewardCharacterId);
+    }
+    final changed = next.length != _unlockedCharacterIds.length ||
+        !next.containsAll(_unlockedCharacterIds);
+    _unlockedCharacterIds = next;
+    if (persist && changed) {
+      await _prefs!.setStringList(
+        'unlockedCharacters',
+        _unlockedCharacterIds.toList()..sort(),
+      );
+    }
   }
 
   static HydrationStore of() {

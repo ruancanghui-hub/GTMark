@@ -10,7 +10,7 @@ These Terms of Service (“Terms”) are between you and the Qing Water develope
 
 ## 1. Services
 
-Qing Water provides hydration logging, daily goal calculation, history charts, local reminders, and educational articles. The free version may show third-party ads. Articles are for **healthy-habit reference only**, not medical or professional advice.
+Qing Water provides hydration logging, daily goal calculation, history charts, local reminders, challenges, and educational articles. The current version **does not show ads**. Articles are for **healthy-habit reference only**, not medical or professional advice.
 
 We may update features and UI; material changes will be communicated in a reasonable way in-app.
 
@@ -27,7 +27,7 @@ Software, UI, and original content belong to the developer or rights holders. Yo
 ## 4. Disclaimer
 
 - Goal calculations and stats are estimates; individual needs vary.
-- We are not liable, to the extent permitted by law, for outages caused by force majeure, revoked permissions, or third-party ad service interruptions.
+- We are not liable, to the extent permitted by law, for outages caused by force majeure or revoked permissions.
 - You assume risk for decisions based on App content.
 
 ## 5. Privacy

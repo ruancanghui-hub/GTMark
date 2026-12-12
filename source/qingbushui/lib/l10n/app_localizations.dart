@@ -41,6 +41,8 @@ class AppLocalizations {
       : 'Finish challenges to unlock water-element friends.';
   String challengeReward(String name) =>
       isZh ? '奖励角色：$name' : 'Unlocks: $name';
+  String challengeProgress(int current, int target) =>
+      isZh ? '$current/$target' : '$current/$target';
   String get collectionTitle => isZh ? '角色图鉴' : 'Collection';
   String get heroCharacterName => isZh ? '清清' : 'Qingqing';
   String get locked => isZh ? '未解锁' : 'Locked';

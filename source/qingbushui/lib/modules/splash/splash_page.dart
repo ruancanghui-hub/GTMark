@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 import '../../app/qing_theme.dart';
-import '../../core/ads/app_open_ad_manager.dart';
 import '../../core/hydration/hydration_store.dart';
 import '../../l10n/app_localizations.dart';
 import '../../shared/visuals/qw_water_bottle_hero.dart';
@@ -28,20 +27,7 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   Future<void> _boot() async {
-    AppOpenAdManager.instance.loadAd();
-
-    final minSplash = Future<void>.delayed(const Duration(milliseconds: 800));
-    final deadline = DateTime.now().add(const Duration(milliseconds: 1500));
-
-    while (!AppOpenAdManager.instance.isAdAvailable &&
-        DateTime.now().isBefore(deadline)) {
-      await Future<void>.delayed(const Duration(milliseconds: 150));
-    }
-
-    await minSplash;
-
-    if (!mounted) return;
-    await AppOpenAdManager.instance.showColdStartAdIfAvailable();
+    await Future<void>.delayed(const Duration(milliseconds: 900));
     if (!mounted) return;
     _goNext();
   }

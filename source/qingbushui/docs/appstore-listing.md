@@ -81,9 +81,7 @@ Set a smart daily water goal, log water, tea, and coffee in one tap, track progr
 【说明】
 本应用为健康习惯工具，内容仅供参考，不构成医疗诊断或治疗建议。如有健康问题，请咨询专业医生。
 
-免费版本可能展示广告（开屏与底部横幅）。广告加载失败不影响核心功能。
-
-隐私政策与用户协议可在应用内「我的」查看。
+当前版本不展示广告。隐私政策与用户协议可在应用内「我的」查看。
 ```
 
 ### English
@@ -180,11 +178,11 @@ Hydrate gently.
 | 主要类别 | **Health & Fitness（健康与健身）** |
 | 次要类别 | **Lifestyle（生活）**（可选） |
 | 年龄分级 | **4+** |
-| 内容权利 | 无限制级内容；含广告 |
+| 内容权利 | 无限制级内容；无广告 |
 
 年龄分级问卷提示：
 - 无暴力 / 色情 / 赌博 / 毒品
-- **有广告** → 勾选含广告相关项
+- **无广告** → 不要勾选含广告相关项
 - 非医疗器械、无诊断功能
 
 ---
@@ -232,18 +230,18 @@ ruancanghui@163.com
 
 在 App Store Connect → App 隐私 中按实际勾选：
 
-> **追踪（Tracking）一律选「否」**：当前构建未包含 `NSUserTrackingUsageDescription`，也未调用 ATT 弹窗；广告走 UMP / 非跨 App 追踪路径。
+> **追踪（Tracking）一律选「否」**：当前构建未包含 `NSUserTrackingUsageDescription`，也未调用 ATT 弹窗；无广告 SDK。
 
 | 数据类型 | 是否收集 | 用途 | 关联用户 | 用于追踪 |
 |----------|----------|------|----------|----------|
 | 健康与健身（饮水量、体重、性别等） | 是 | App 功能 | 否 | **否** |
 | 用户内容（反馈文本） | 是 | App 功能 | 否 | **否** |
-| 标识符（设备 ID 等） | 是 | 第三方广告（AdMob） | 否 | **否** |
-| 使用数据 / 产品交互 | 是 | 第三方广告（AdMob） | 否 | **否** |
+| 标识符（设备 ID 等） | 否 | — | — | **否** |
+| 使用数据 / 产品交互 | 否 | — | — | **否** |
 
 说明文案可写：
 ```
-饮水记录与个人资料仅保存在本机，不上传至开发者服务器。免费版通过 Google AdMob 展示广告。本应用不请求「允许追踪」权限。
+饮水记录与个人资料仅保存在本机，不上传至开发者服务器。当前版本不展示广告，也不请求「允许追踪」权限。
 ```
 
 ---
@@ -256,16 +254,15 @@ ruancanghui@163.com
 Qing Water (轻补水) is a local-only hydration tracker. No account / login required.
 
 Test path:
-1. Launch → optional app-open ad on splash → complete onboarding (gender / weight / activity / climate) or continue if already done
-2. Home: tap quick-add cups or center "+" to log drinks (water, tea, coffee, etc.)
-3. History: view day/week/month charts; tap a record to edit or delete
-4. Insights: open any article (educational only, not medical advice)
-5. Me → Reminders: enable notifications when prompted; optional Mute at night
-6. Me → Privacy Policy / Terms of Service: in-app legal documents
-7. Banner ads appear above the bottom tab bar on main tabs
+1. Launch → complete onboarding (gender / weight / activity / climate) or continue if already done
+2. Home: tap quick-add cups or center "+" to log drinks (water, tea, coffee, etc.); open Challenges / Collection sheets
+3. Progress: view day/week/month charts and streak; tap a record to edit or delete
+4. Settings → Tips: open any article (educational only, not medical advice)
+5. Settings → Reminders: enable notifications when prompted; optional Mute at night
+6. Settings → Privacy Policy / Terms of Service: in-app legal documents
 
-Data (drink logs, profile, feedback) is stored on device only.
-Ads: Google AdMob (app-open + banner). Privacy Policy URL is provided in App Privacy / Privacy Policy field.
+Data (drink logs, profile, challenge unlocks, feedback) is stored on device only.
+No ads SDK. Privacy Policy URL is provided in App Privacy / Privacy Policy field.
 
 Demo account: not applicable (no login).
 ```
@@ -308,7 +305,7 @@ Demo account: not applicable (no login).
 
 截图要求提醒：
 - iPhone 6.7" / 6.5" / 5.5" 等按当前 ASC 要求准备  
-- 截图应反映真实界面（含底部横幅广告区域更稳妥）  
+- 截图应反映真实界面（无广告位）  
 - 不要放竞品 logo 或虚假数据承诺  
 
 ---
@@ -319,8 +316,8 @@ Demo account: not applicable (no login).
 - [ ] Privacy Policy URL 可公网打开  
 - [ ] Support URL 可打开  
 - [ ] 主要类别 Health & Fitness  
-- [ ] 年龄分级 4+，已声明含广告  
-- [ ] App 隐私问卷与 AdMob / 本地数据一致  
+- [ ] 年龄分级 4+，未声明含广告  
+- [ ] App 隐私问卷与本地数据一致（无广告标识符） 
 - [ ] 审核备注已填，无需账号  
 - [ ] 构建号 / 版本号与 IPA 一致（如 1.0.0 / 1）  
 - [ ] 导出合规：仅使用标准加密 → 选「否」或 exempt  

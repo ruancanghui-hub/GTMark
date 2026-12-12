@@ -1,79 +1,74 @@
 # Qing Water Privacy Policy
 
-**Last updated: July 14, 2026**
+**Last updated: December 12, 2026**
 
-Welcome to **Qing Water** (“the App”). This policy explains how we handle your information.
+Welcome to Qing Water (“the App”). This policy explains how we collect, use, and protect your information.
 
-## 1. Overview
+## 1. Product overview
 
-Qing Water is a **local-first** hydration tracker. **The current version works without an account.** Your drink logs, profile, reminder settings, and feedback text are stored **on your device** by default.
+Qing Water is a **local-first** hydration tracker. **No account is required** in the current version. Drink logs, profile data, reminder settings, character unlock progress, and in-app feedback are stored **on your device** by default.
 
-The free version may show **app-open** and **banner** ads served by Google AdMob. If an ad fails to load, the ad slot is hidden and core features remain available.
+The current version **does not show ads** and does **not** integrate a third-party ads SDK.
 
-## 2. Information We Collect
+## 2. Information we collect
 
 ### Information you provide
 
-- **Drink logs**: beverage type, volume, and time (stored locally).
-- **Profile**: gender, weight, activity level, and climate preference for daily goal calculation (stored locally).
-- **Reminder settings**: schedule toggles, times, and mute-at-night preferences (stored locally).
-- **Feedback**: text you enter under Me → Feedback (**stored on device only**; not uploaded to our servers in the current version).
+- **Drink logs**: drink type, volume, and time (stored locally)
+- **Profile**: gender, weight, activity, climate preference for daily goal calculation (stored locally)
+- **Reminder settings**: slot switches/times and mute-at-night preferences (stored locally)
+- **Feedback**: text you enter in Me → Feedback (**device-only**; not uploaded to our servers in the current version)
 
-### Automatically collected
+### Automatically collected information
 
-- **Ad requests**: the free version requests and displays app-open and banner ads through Google AdMob. The ads SDK may use device identifiers, app information, ad interactions, coarse location, and similar data to serve ads, cap frequency, measure performance, and prevent fraud, subject to [Google’s Privacy Policy](https://policies.google.com/privacy) and AdMob policies.
-- **Privacy choices**: we may show privacy and ad preference options through Google UMP; if you decline personalized ads, non-personalized ads may still appear.
-- **Diagnostics**: third-party crash analytics are not enabled by default in the current version.
+- **Device/logs**: no third-party crash analytics by default; if added later, this policy will be updated
 
 ### We do not collect by default
 
-- Contacts, photo library, or precise GPS trails
-- Payment or government ID data
-- Full drink-log content (**not uploaded to our servers in the current version**)
-- Account credentials (the App has no account system)
+- Contacts, photos, precise GPS trails
+- Bank cards or government IDs
+- Full drink history on our servers (current version does not upload it)
+- Account passwords (there is no account system)
+- Advertising identifiers or cross-app tracking data for ads
 
-## 3. How We Use Information
+## 3. How we use information
 
-- Hydration logging, goal calculation, history charts, local reminders, and educational articles
-- Ads after you accept applicable privacy choices
-- Product improvement and bug fixes
+- Provide logging, goal calculation, history, local reminders, challenge progress, and tips
+- Improve product experience and fix issues
 
-## 4. Storage & Security
+## 4. Storage and security
 
-- **Local**: core data is stored on your device (e.g., SharedPreferences).
-- **Retention**: uninstalling or clearing app data removes local information.
-- **Feedback**: stays on device unless you contact us by email.
+- **Local storage**: core data stays on device (e.g. SharedPreferences)
+- **Retention**: uninstalling the app or clearing app data deletes local information
+- **Feedback**: stored only on device unless you contact us another way
 
-## 5. Third-Party Services
+## 5. Third-party services
 
-- **System notifications**: hydration reminders (with your permission)
-- **Google AdMob**: app-open ads, banner ads, ad measurement, fraud prevention
+- **System notifications**: for hydration reminders (requires your permission)
 
-We do not sell personal information.
+We do not sell your personal information.
 
-## 6. Your Rights & Deletion
+## 6. Your rights and deletion
 
-- Edit or delete drink records in-app
-- Update profile, goals, and reminders under Me
-- Manage notification and tracking permissions in iOS Settings
-- **Uninstall** the App to remove all local data
+You may:
 
-## 7. Health Content Disclaimer
+- Edit or delete drink records in the app
+- Change profile, goal, and reminder settings in Me
+- Manage notification permission in system settings
+- **Uninstall the app** to delete all local data
 
-Articles in Insights are for **healthy-habit reference only**, not medical diagnosis, treatment, or professional skincare advice. Consult a qualified professional for health concerns.
+## 7. Health content
 
-## 8. Children
+Tips and articles are for general habit education only and are **not** medical advice. Consult a professional for health concerns.
 
-The App is intended primarily for adults and is **not directed at children under 13**. Minors should use it with guardian consent.
+## 8. Children’s privacy
 
-## 9. Updates
+The App is intended for general audiences. Contact us if you believe a child provided information without guardian consent.
 
-We may update this policy; the latest version appears in-app and on this page.
+## 9. Policy updates
+
+We may update this policy. Material changes will be reflected by updating the date in this file and/or in-app notices.
 
 ## 10. Contact
 
-Questions: **ruancanghui@163.com**
-
----
-
-**Qing Water · Hydration tracking · Healthy habits**
+Use in-app Feedback or the developer’s public email for questions about this policy.
