@@ -13,7 +13,7 @@ struct ContentView: View {
                     .foregroundStyle(.secondary)
 
                 Text("\(min(session.percent, 999))%")
-                    .font(.system(size: 44, weight: .black, design: .rounded))
+                    .font(.system(size: 40, weight: .black, design: .rounded))
                     .foregroundStyle(Color(red: 0.15, green: 0.55, blue: 0.95))
 
                 ProgressView(value: Double(min(session.percent, 100)), total: 100)
@@ -21,6 +21,25 @@ struct ContentView: View {
 
                 Text("\(session.drankText) / \(session.goalText)")
                     .font(.caption.weight(.bold))
+
+                HStack(spacing: 8) {
+                    Button("+250") {
+                        session.addIntake(volumeMl: 250)
+                    }
+                    .buttonStyle(.borderedProminent)
+
+                    Button("+500") {
+                        session.addIntake(volumeMl: 500)
+                    }
+                    .buttonStyle(.bordered)
+                }
+                .font(.caption.weight(.bold))
+
+                if let status = session.statusMessage {
+                    Text(status)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
 
                 Text(
                     session.reachable

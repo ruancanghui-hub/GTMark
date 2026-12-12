@@ -1,7 +1,7 @@
 import Foundation
 import WatchConnectivity
 
-/// Receives hydration snapshot from the iPhone via WatchConnectivity.
+/// Receives hydration snapshot from the iPhone and sends quick-add intents.
 @MainActor
 final class WatchSessionModel: NSObject, ObservableObject {
     static let shared = WatchSessionModel()
@@ -12,6 +12,7 @@ final class WatchSessionModel: NSObject, ObservableObject {
     @Published var title: String = "Qing Water"
     @Published var subtitle: String = "Today's progress"
     @Published var reachable: Bool = false
+    @Published var statusMessage: String?
 
     private override init() {
         super.init()
@@ -31,6 +32,45 @@ final class WatchSessionModel: NSObject, ObservableObject {
         goalText = context["goal_text"] as? String ?? goalText
         title = context["title"] as? String ?? title
         subtitle = context["subtitle"] as? String ?? subtitle
+    }
+
+    func addIntake(volumeMl: Int) {
+        guard WCSession.isSupported() else {
+            statusMessage = "WatchConnectivity unavailable"
+            return
+        }
+        let session = WCSession.default
+        let payload: [String: Any] = [
+            "action": "addIntake",
+            "volume_ml": volumeMl,
+            "drink_type": "water",
+        ]
+
+        if session.isReachable {
+            statusMessage = "Logging…"
+            session.sendMessage(payload, replyHandler: { [weak self] reply in
+                Task { @MainActor in
+                    let ok = (reply["ok"] as? Bool) ?? false
+                    self?.statusMessage = ok ? "Logged +\(volumeMl) ml" : "Phone declined"
+                    if let context = reply["context"] as? [String: Any] {
+                        self?.apply(context: context)
+                    }
+                }
+            }, errorHandler: { [weak self] error in
+                Task { @MainActor in
+                    self?.statusMessage = error.localizedDescription
+                    self?.queueTransfer(payload)
+                }
+            })
+        } else {
+            queueTransfer(payload)
+            statusMessage = "Queued for iPhone"
+        }
+    }
+
+    private func queueTransfer(_ payload: [String: Any]) {
+        guard WCSession.isSupported() else { return }
+        WCSession.default.transferUserInfo(payload)
     }
 }
 

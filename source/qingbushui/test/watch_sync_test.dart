@@ -8,6 +8,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  tearDown(WatchSync.debugResetHandler);
+
   test('WatchSync.buildPayload mirrors today’s intake', () async {
     SharedPreferences.setMockInitialValues({});
     await HydrationStore.init();
@@ -32,6 +34,14 @@ void main() {
     expect(payload['goal_text'], isA<String>());
     expect(payload['title'], isA<String>());
     expect(payload['subtitle'], isA<String>());
+  });
+
+  test('WatchSync.parseAddVolumeMl validates bounds', () {
+    expect(WatchSync.parseAddVolumeMl({'volume_ml': 250}), 250);
+    expect(WatchSync.parseAddVolumeMl({'volumeMl': 500}), 500);
+    expect(WatchSync.parseAddVolumeMl({'volume_ml': 0}), isNull);
+    expect(WatchSync.parseAddVolumeMl({'volume_ml': 9000}), isNull);
+    expect(WatchSync.parseAddVolumeMl('bad'), isNull);
   });
 
   test('WatchSync.sync is safe without a native host', () async {

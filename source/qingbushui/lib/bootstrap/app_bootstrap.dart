@@ -14,6 +14,7 @@ Future<void> appBootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   await HydrationStore.init();
   await HomeWidgetSync.configure();
+  await WatchSync.configure();
   HydrationStore.of().addListener(_onHydrationChanged);
   unawaited(HomeWidgetSync.sync());
   unawaited(WatchSync.sync());

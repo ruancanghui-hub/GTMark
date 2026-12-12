@@ -21,6 +21,7 @@ Keys match the Home Widget contract:
 1. Flutter `WatchSync` builds the payload and calls MethodChannel `com.nightelf.qingbushui/watch` → `syncHydration`.
 2. iOS `WatchConnectivityBridge` (Runner) pushes `WCSession.updateApplicationContext`.
 3. Watch app `WatchSessionModel` applies `receivedApplicationContext` and drives SwiftUI `ContentView`.
+4. Watch quick-add (`+250` / `+500`) uses `sendMessage` when reachable, else `transferUserInfo`. Phone bridge forwards `onWatchAddIntake` to Flutter → `HydrationStore.addIntake`, then pushes a fresh context (and replies with `context` when using `sendMessage`).
 
 Triggered on bootstrap and whenever `HydrationStore` notifies (same cadence as Home Widget).
 
@@ -43,6 +44,6 @@ Then open `ios/Runner.xcworkspace`, select an Apple Watch simulator paired with 
 
 ## Out of scope (this slice)
 
-- Quick-add intake from the Watch
-- Complications
+- Complications / Live Activities
 - Independent watchOS (runs without iPhone) — `WKRunsIndependentlyOfCompanionApp` is `false`
+- Custom volume picker on Watch (fixed +250 / +500 ml)
