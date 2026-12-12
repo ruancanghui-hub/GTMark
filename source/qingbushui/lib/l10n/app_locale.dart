@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 /// Supported app locales.
 enum AppLocale {
   zh('zh', '中文'),
-  en('en', 'English');
+  en('en', 'English'),
+  ja('ja', '日本語');
 
   const AppLocale(this.code, this.displayName);
 
@@ -11,6 +12,13 @@ enum AppLocale {
   final String displayName;
 
   Locale get flutterLocale => Locale(code);
+
+  /// Cycles zh → en → ja → zh for the Settings language tile.
+  AppLocale get next => switch (this) {
+        AppLocale.zh => AppLocale.en,
+        AppLocale.en => AppLocale.ja,
+        AppLocale.ja => AppLocale.zh,
+      };
 
   static AppLocale fromCode(String? code) {
     return AppLocale.values.firstWhere(

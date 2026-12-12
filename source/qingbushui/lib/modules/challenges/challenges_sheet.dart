@@ -105,10 +105,14 @@ class ChallengesSheet extends StatelessWidget {
                           target: challenge.targetCount,
                           completed: false,
                         );
-                    final title =
-                        l10n.isZh ? challenge.titleZh : challenge.titleEn;
-                    final rewardName =
-                        l10n.isZh ? reward.nameZh : reward.nameEn;
+                    final title = challenge.localizedTitle(
+                      isZh: l10n.isZh,
+                      isJa: l10n.isJa,
+                    );
+                    final rewardName = reward.localizedName(
+                      isZh: l10n.isZh,
+                      isJa: l10n.isJa,
+                    );
                     return _ChallengeCard(
                       title: title,
                       subtitle: l10n.challengeReward(rewardName),

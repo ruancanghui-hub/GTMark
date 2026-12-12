@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../app/qing_theme.dart';
+import '../../l10n/app_locale.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/hydration/hydration_store.dart';
 import '../../core/hydration/models.dart';
@@ -286,7 +287,11 @@ class _HistoryTabState extends State<HistoryTab>
           r.recordedAt.day == day.day;
     }).toList();
     final dayTotal = records.fold<int>(0, (s, r) => s + r.volumeMl);
-    final locale = l10n.isZh ? 'zh_CN' : 'en_US';
+    final locale = switch (l10n.locale) {
+      AppLocale.zh => 'zh_CN',
+      AppLocale.ja => 'ja_JP',
+      AppLocale.en => 'en_US',
+    };
     final dateLabel = DateFormat.MMMd(locale).format(day);
 
     return ListView(
@@ -424,7 +429,11 @@ class _HistoryTabState extends State<HistoryTab>
         return StatefulBuilder(
           builder: (context, setSheetState) {
             final l10n = AppLocalizations.of(context);
-            final locale = l10n.isZh ? 'zh_CN' : 'en_US';
+            final locale = switch (l10n.locale) {
+              AppLocale.zh => 'zh_CN',
+              AppLocale.ja => 'ja_JP',
+              AppLocale.en => 'en_US',
+            };
             return Padding(
               padding: EdgeInsets.only(
                 left: 16,

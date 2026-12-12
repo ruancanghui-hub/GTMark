@@ -47,6 +47,7 @@ class ReminderNotificationSync {
           level: level,
           defaultBody: slot.body,
           isZh: locale == AppLocale.zh,
+          isJa: locale == AppLocale.ja,
         );
       }
       await gateway.scheduleDaily(

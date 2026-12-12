@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 
 import '../../app/qing_theme.dart';
-import '../../l10n/app_locale.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/hydration/goal_calculator.dart';
 import '../../core/hydration/hydration_store.dart';
@@ -70,7 +69,7 @@ class _MeTabState extends State<MeTab> {
           QwAssets.settingRecalculate,
           l10n.language,
           _toggleLanguage,
-          subtitle: Text(l10n.localeDisplayName),
+          subtitle: Text(_store.locale.displayName),
         ),
         _tile(
           QwAssets.settingRecalculate,
@@ -209,7 +208,7 @@ class _MeTabState extends State<MeTab> {
   }
 
   Future<void> _toggleLanguage() async {
-    final next = _store.locale == AppLocale.zh ? AppLocale.en : AppLocale.zh;
+    final next = _store.locale.next;
     await _store.setLocale(next);
     if (!mounted) return;
     await ReminderNotifications.sync(_store.reminders, requestPermissions: false);

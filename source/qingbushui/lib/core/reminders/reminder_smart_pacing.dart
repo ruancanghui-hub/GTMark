@@ -36,17 +36,30 @@ abstract final class ReminderSmartPacing {
     required ReminderPaceLevel level,
     required String defaultBody,
     required bool isZh,
+    bool isJa = false,
   }) {
+    String pick(String zh, String en, String ja) {
+      if (isZh) return zh;
+      if (isJa) return ja;
+      return en;
+    }
+
     return switch (level) {
-      ReminderPaceLevel.goalMet => isZh
-          ? '今日目标已完成。若口渴，再轻补一小口也很好。'
-          : 'Today’s goal is met. A tiny optional sip is fine if you’re thirsty.',
-      ReminderPaceLevel.ahead => isZh
-          ? '你今天补水节奏不错。想喝再喝一口就好。'
-          : 'You’re ahead of today’s pacing. Sip only if you feel like it.',
-      ReminderPaceLevel.behind => isZh
-          ? '节奏有点落后了。现在补一小杯，很快就能追回来。'
-          : 'A bit behind today’s pacing. A small glass now helps you catch up.',
+      ReminderPaceLevel.goalMet => pick(
+          '今日目标已完成。若口渴，再轻补一小口也很好。',
+          'Today’s goal is met. A tiny optional sip is fine if you’re thirsty.',
+          '今日の目標は達成済み。渇いたらもう一口で大丈夫。',
+        ),
+      ReminderPaceLevel.ahead => pick(
+          '你今天补水节奏不错。想喝再喝一口就好。',
+          'You’re ahead of today’s pacing. Sip only if you feel like it.',
+          '今日のペースは順調。飲みたければもう一口でOK。',
+        ),
+      ReminderPaceLevel.behind => pick(
+          '节奏有点落后了。现在补一小杯，很快就能追回来。',
+          'A bit behind today’s pacing. A small glass now helps you catch up.',
+          'ペースが少し遅れ気味。今の小さな一杯で取り戻せます。',
+        ),
       ReminderPaceLevel.onTrack => defaultBody,
     };
   }

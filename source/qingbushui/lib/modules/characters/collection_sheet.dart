@@ -84,8 +84,10 @@ class CollectionSheet extends StatelessWidget {
                     separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, index) {
                       final character = CharacterCatalog.all[index];
-                      final name =
-                          l10n.isZh ? character.nameZh : character.nameEn;
+                      final name = character.localizedName(
+                        isZh: l10n.isZh,
+                        isJa: l10n.isJa,
+                      );
                       final unlocked = store.isCharacterUnlocked(character.id);
                       return Container(
                         key: ValueKey('character-${character.id}'),

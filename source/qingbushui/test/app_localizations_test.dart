@@ -4,16 +4,23 @@ import 'package:qingbushui/l10n/app_localizations.dart';
 import 'package:qingbushui/l10n/insight_articles.dart';
 
 void main() {
-  test('English and Chinese strings differ for core labels', () {
+  test('English, Chinese, and Japanese strings differ for core labels', () {
     final en = AppLocalizations(AppLocale.en);
     final zh = AppLocalizations(AppLocale.zh);
+    final ja = AppLocalizations(AppLocale.ja);
 
     expect(en.appTitle, 'Qing Water');
     expect(zh.appTitle, '轻补水');
+    expect(ja.appTitle, '軽補水');
     expect(en.navToday, 'Today');
     expect(zh.navToday, '今日');
+    expect(ja.navToday, '今日');
     expect(en.language, 'Language');
     expect(zh.language, '语言');
+    expect(ja.language, '言語');
+    expect(AppLocale.zh.next, AppLocale.en);
+    expect(AppLocale.en.next, AppLocale.ja);
+    expect(AppLocale.ja.next, AppLocale.zh);
   });
 
   test('Chinese covers previously hardcoded English UI strings', () {
