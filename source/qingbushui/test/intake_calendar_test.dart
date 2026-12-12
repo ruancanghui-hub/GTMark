@@ -37,6 +37,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const ValueKey('intake-calendar')), findsOneWidget);
+    expect(find.byKey(const ValueKey('month-recap-card')), findsOneWidget);
+    expect(find.text('Month overview'), findsOneWidget);
+    expect(find.textContaining('goal days'), findsOneWidget);
     expect(find.text('Goal met'), findsOneWidget);
   });
 }

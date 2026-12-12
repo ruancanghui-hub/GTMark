@@ -15,6 +15,7 @@ import '../../shared/widgets/qw_screen_shell.dart';
 import '../../shared/widgets/water_progress_ring.dart';
 import '../challenges/challenges_sheet.dart';
 import '../characters/collection_sheet.dart';
+import 'day_recap_dialog.dart';
 
 class HomeTab extends StatefulWidget {
   const HomeTab({super.key, required this.onNavTap});
@@ -54,32 +55,25 @@ class _HomeTabState extends State<HomeTab> {
 
   Future<void> _maybeShowDayRecap() async {
     if (!mounted) return;
-    final dayKey = DateTime.now().toIso8601String().substring(0, 10);
+    final now = DateTime.now();
+    final dayKey = now.toIso8601String().substring(0, 10);
     final goal = _store.profile?.dailyGoalMl ?? VolumeFormat.mlFromOz(60);
     final drank = _store.todayTotal();
     final pct = goal > 0 ? ((drank / goal) * 100).round().clamp(0, 999) : 0;
-    // P0: celebrate when daily goal is met (avoid interrupting empty / partial days).
+    // Celebrate when daily goal is met (avoid interrupting empty / partial days).
     if (pct < 100) return;
     if (_store.hasShownDayRecap(dayKey)) return;
     if (!mounted) return;
     await _store.markDayRecapShown(dayKey);
     if (!mounted) return;
-    final l10n = AppLocalizations.of(context);
-    await showDialog<void>(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-          title: Text(l10n.dayRecapTitle),
-          content: Text(l10n.dayRecapBody(pct.clamp(0, 100))),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(l10n.gotIt),
-            ),
-          ],
-        );
-      },
+    final streak = _store.stats.streakDays(_store.records, goal, now);
+    final topDrink = _store.stats.topDrinkForDay(_store.records, now);
+    await showDayRecapDialog(
+      context,
+      percent: pct,
+      drankMl: drank,
+      streakDays: streak,
+      topDrink: topDrink,
     );
   }
 

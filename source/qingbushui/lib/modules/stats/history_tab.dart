@@ -5,6 +5,7 @@ import '../../app/qing_theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/hydration/hydration_store.dart';
 import '../../core/hydration/models.dart';
+import '../../core/hydration/stats_service.dart';
 import '../../core/hydration/volume_format.dart';
 import '../../shared/assets/qw_assets.dart';
 import '../../shared/widgets/intake_calendar.dart';
@@ -113,7 +114,18 @@ class _HistoryTabState extends State<HistoryTab>
                 ),
               ),
             ),
-            if (_showCalendar)
+            if (_showCalendar) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+                child: _MonthRecapCard(
+                  summary: _store.stats.monthSummary(
+                    records: _store.records,
+                    month: _calendarMonth,
+                    dailyGoalMl: goal,
+                  ),
+                  unit: _store.unit,
+                ),
+              ),
               IntakeCalendar(
                 month: _calendarMonth,
                 records: _store.records,
@@ -121,8 +133,8 @@ class _HistoryTabState extends State<HistoryTab>
                 selectedDay: _selectedDay,
                 onSelectDay: (day) => setState(() => _selectedDay = day),
                 onChangeMonth: (month) => setState(() => _calendarMonth = month),
-              )
-            else ...[
+              ),
+            ] else ...[
               _HistoryHero(
                 average: VolumeFormat.display(avgMl, _store.unit),
                 total: VolumeFormat.display(totalMl, _store.unit),
@@ -668,6 +680,89 @@ class _HistoryTabState extends State<HistoryTab>
     final custom = record.label?.trim();
     if (custom != null && custom.isNotEmpty) return custom;
     return _drinkLabel(context, record.drinkType);
+  }
+}
+
+class _MonthRecapCard extends StatelessWidget {
+  const _MonthRecapCard({
+    required this.summary,
+    required this.unit,
+  });
+
+  final MonthHydrationSummary summary;
+  final VolumeUnit unit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final total = VolumeFormat.display(summary.totalMl, unit);
+    final avg = VolumeFormat.display(summary.averageMl, unit);
+
+    return Container(
+      key: const ValueKey('month-recap-card'),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: [
+          BoxShadow(
+            color: QwColors.primaryDeep.withValues(alpha: 0.08),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.monthRecapTitle,
+            style: const TextStyle(
+              color: QwColors.ink,
+              fontSize: 16,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 10,
+            runSpacing: 8,
+            children: [
+              _MonthChip(label: l10n.monthRecapGoalDays(summary.goalDays)),
+              _MonthChip(label: l10n.monthRecapLoggedDays(summary.loggedDays)),
+              _MonthChip(label: l10n.monthRecapTotal(total)),
+              _MonthChip(label: l10n.monthRecapAverage(avg)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MonthChip extends StatelessWidget {
+  const _MonthChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: QwColors.primary.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: QwColors.primaryDeep,
+          fontWeight: FontWeight.w800,
+          fontSize: 12,
+        ),
+      ),
+    );
   }
 }
 

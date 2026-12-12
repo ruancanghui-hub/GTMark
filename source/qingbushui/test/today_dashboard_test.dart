@@ -119,6 +119,38 @@ void main() {
     expect(find.textContaining('oz'), findsNothing);
   });
 
+  testWidgets('Today shows richer day recap when goal is met', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    SharedPreferences.setMockInitialValues({});
+    await HydrationStore.init();
+    await HydrationStore.of().saveProfile(
+      const UserProfile(
+        weightKg: 60,
+        activityLevel: ActivityLevel.medium,
+        dailyGoalMl: 500,
+        onboardingDone: true,
+      ),
+    );
+    await HydrationStore.of().addIntake(
+      drinkType: DrinkType.tea,
+      volumeMl: 500,
+      at: DateTime.now(),
+    );
+
+    await pumpL10nApp(tester, Scaffold(body: HomeTab(onNavTap: (_) {})));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('day-recap-dialog')), findsOneWidget);
+    expect(find.text('Day recap'), findsOneWidget);
+    expect(find.textContaining('Today’s intake'), findsOneWidget);
+    expect(find.textContaining('Top drink:'), findsOneWidget);
+    expect(find.textContaining('Tea'), findsOneWidget);
+  });
+
   testWidgets('Today dashboard surfaces the last saved drink amount', (
     tester,
   ) async {

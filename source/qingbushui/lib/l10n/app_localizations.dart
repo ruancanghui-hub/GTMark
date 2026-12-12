@@ -53,7 +53,21 @@ class AppLocalizations {
   String dayRecapBody(int percent) => isZh
       ? '你已经完成今日目标的 $percent%。继续给清清补水吧！'
       : 'You are at $percent% of today’s goal. Keep filling Qingqing!';
-
+  String dayRecapVolume(String volume) =>
+      isZh ? '今日饮水 $volume' : 'Today’s intake $volume';
+  String dayRecapStreak(int days) =>
+      isZh ? '连续达标 $days 天' : '$days-day streak';
+  String dayRecapTopDrink(String name) =>
+      isZh ? '今日主力：$name' : 'Top drink: $name';
+  String get monthRecapTitle => isZh ? '本月概览' : 'Month overview';
+  String monthRecapGoalDays(int days) =>
+      isZh ? '达标 $days 天' : '$days goal days';
+  String monthRecapLoggedDays(int days) =>
+      isZh ? '有记录 $days 天' : '$days logged days';
+  String monthRecapTotal(String volume) =>
+      isZh ? '合计 $volume' : 'Total $volume';
+  String monthRecapAverage(String volume) =>
+      isZh ? '日均 $volume' : 'Avg $volume';
 
   // Home
   String get goal => isZh ? '目标' : 'Goal';
