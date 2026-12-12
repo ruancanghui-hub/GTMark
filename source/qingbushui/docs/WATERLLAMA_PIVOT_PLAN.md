@@ -33,7 +33,7 @@
 
 ### P1
 
-- Rive/Lottie 关键态
+- [x] 角色灌满关键态（`CharacterMotionPhase`；CustomPaint，可换 Rive/Lottie）
 - [x] 自定义饮品、日历日志
 - [x] iOS Home Widget（`QingWaterWidget` + App Group 同步）
 - Premium 钩子 UI（可不收款）
