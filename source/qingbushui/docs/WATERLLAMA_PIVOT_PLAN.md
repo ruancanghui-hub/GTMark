@@ -35,7 +35,7 @@
 
 - Rive/Lottie 关键态
 - [x] 自定义饮品、日历日志
-- iOS Home Widget
+- [x] iOS Home Widget（`QingWaterWidget` + App Group 同步）
 - Premium 钩子 UI（可不收款）
 - 内容管道加料
 

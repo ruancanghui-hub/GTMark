@@ -7,12 +7,20 @@ import '../app/app_module.dart';
 import '../app/app_widget.dart';
 import '../core/hydration/hydration_store.dart';
 import '../core/reminders/reminder_notifications.dart';
+import '../core/widgets/home_widget_sync.dart';
 
 Future<void> appBootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   await HydrationStore.init();
+  await HomeWidgetSync.configure();
+  HydrationStore.of().addListener(_onHydrationChanged);
+  unawaited(HomeWidgetSync.sync());
   runApp(ModularApp(module: AppModule(), child: const AppWidget()));
   unawaited(_initializeRemindersSafely());
+}
+
+void _onHydrationChanged() {
+  unawaited(HomeWidgetSync.sync());
 }
 
 Future<void> _initializeRemindersSafely() async {
