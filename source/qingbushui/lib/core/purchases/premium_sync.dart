@@ -6,18 +6,19 @@ import 'purchase_gateway.dart';
 class PremiumSync {
   PremiumSync._();
 
-  static PurchaseGateway _gateway = kIsWeb
-      ? const NoopPurchaseGateway()
-      : InAppPurchaseGateway();
+  static PurchaseGateway? _debugGateway;
+
+  static PurchaseGateway get _gateway =>
+      _debugGateway ?? InAppPurchaseGateway();
 
   @visibleForTesting
   static void debugSetGateway(PurchaseGateway gateway) {
-    _gateway = gateway;
+    _debugGateway = gateway;
   }
 
   @visibleForTesting
   static void debugResetGateway() {
-    _gateway = kIsWeb ? const NoopPurchaseGateway() : InAppPurchaseGateway();
+    _debugGateway = null;
   }
 
   static Future<ProductOffer?> loadOffer() => _gateway.queryLifetime();
