@@ -7,22 +7,31 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00051595E8C39392A3B1E119 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9A4E8CAE4A9992B822368FB1 /* Assets.xcassets */; };
 		017244C2F533F638C9F047E8 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 32C15B91378EE7EB68CAE7AD /* Pods_RunnerTests.framework */; };
+		0C805F0F0214674D3387B185 /* WatchConnectivityBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F77FB01A345E77E2F278F27 /* WatchConnectivityBridge.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
+		15F328D86E93EA809D7E7643 /* QingWaterWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95FCDA4552B8A01924AF5956 /* QingWaterWatchApp.swift */; };
+		2812A124C14DE87B104038DE /* WatchConnectivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AE0675FCA1AF18D650443FAA /* WatchConnectivity.framework */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		4B07ED63927FDA0AC0124E80 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5AE67D6890A1F56A738ADB89 /* Assets.xcassets */; };
 		55A6CB5A928B7E04D0FF2062 /* QingWaterWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 946760BA5426B43BBA9ED3E3 /* QingWaterWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6418AA2F01678254F1E15B9C /* WatchSessionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 127A5355D671E96394A82B02 /* WatchSessionModel.swift */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		9D82EBEEE7995EDD6C843F79 /* QingWaterWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 18BEA7696C5A51FB82C7CA50 /* QingWaterWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AEDA4F21C2DFC22C4DC28585 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0CAC1AF817DD668040078F2D /* Foundation.framework */; };
+		C0D6CAB2287B2DEBEAF63080 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 278BD991CCD723B7209AA1FD /* SwiftUI.framework */; };
 		C400FEEAFE1BDD7F41D8CC2D /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0EF7625829C2C3BB1346B007 /* WidgetKit.framework */; };
 		C6145BBF1B86888A4093E418 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 278BD991CCD723B7209AA1FD /* SwiftUI.framework */; };
 		C8C1CFEA286E5C9DD820F316 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 41369964355A2FEE96DA49CE /* Pods_Runner.framework */; };
 		CD2B712111933744607B31A4 /* QingWaterWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761E21B7169076F375F3E37D /* QingWaterWidget.swift */; };
 		D68249214D213C1531B43592 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 44F29AD2016C65E51B0AB54D /* Foundation.framework */; };
+		FD4363DFDA7515ADA886ED2E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EE975DFBB3380F19E5DBEF1 /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -32,6 +41,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
 			remoteInfo = Runner;
+		};
+		3522A6B59B5627A87A110C72 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4B41C1F35377480611677E18;
+			remoteInfo = QingWaterWatch;
 		};
 		9A3E62B65C365DCB2EF39F7A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -64,13 +80,28 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DF2B958B78D38F48497BDA52 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 16;
+			files = (
+				9D82EBEEE7995EDD6C843F79 /* QingWaterWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0CAC1AF817DD668040078F2D /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		0EF7625829C2C3BB1346B007 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		127A5355D671E96394A82B02 /* WatchSessionModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchSessionModel.swift; sourceTree = "<group>"; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
 		169DFEA1325F9FFFEB51CF77 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
+		18BEA7696C5A51FB82C7CA50 /* QingWaterWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QingWaterWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1F77FB01A345E77E2F278F27 /* WatchConnectivityBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchConnectivityBridge.swift; sourceTree = "<group>"; };
 		219C1092AA48235BE693A11C /* Pods-Runner.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile.xcconfig"; sourceTree = "<group>"; };
 		24722D496924F17D08AA0295 /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		278BD991CCD723B7209AA1FD /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
@@ -87,7 +118,9 @@
 		761E21B7169076F375F3E37D /* QingWaterWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QingWaterWidget.swift; sourceTree = "<group>"; };
 		7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		7AFA3C8E1D35360C0083082E /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Release.xcconfig; path = Flutter/Release.xcconfig; sourceTree = "<group>"; };
+		8EE975DFBB3380F19E5DBEF1 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		946760BA5426B43BBA9ED3E3 /* QingWaterWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = QingWaterWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		95FCDA4552B8A01924AF5956 /* QingWaterWatchApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QingWaterWatchApp.swift; sourceTree = "<group>"; };
 		9740EEB21CF90195004384FC /* Debug.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Debug.xcconfig; path = Flutter/Debug.xcconfig; sourceTree = "<group>"; };
 		9740EEB31CF90195004384FC /* Generated.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = Generated.xcconfig; path = Flutter/Generated.xcconfig; sourceTree = "<group>"; };
 		97C146EE1CF9000F007C117D /* Runner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Runner.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -95,8 +128,11 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9A4E8CAE4A9992B822368FB1 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A29D2E1A7D00B42CD01C279D /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
+		AE0675FCA1AF18D650443FAA /* WatchConnectivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WatchConnectivity.framework; path = System/Library/Frameworks/WatchConnectivity.framework; sourceTree = SDKROOT; };
 		B7FDF942A8CC334B7450248B /* Pods-RunnerTests.profile.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.profile.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.profile.xcconfig"; sourceTree = "<group>"; };
+		BD12879CD7ED599E09571E5C /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		C345D920B021A6D81148A857 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		D42EBB224B55A7150030F867 /* QingWaterWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = QingWaterWidget.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -120,6 +156,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		7E1F4EA7A8A8F4DBC63DF41D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AEDA4F21C2DFC22C4DC28585 /* Foundation.framework in Frameworks */,
+				C0D6CAB2287B2DEBEAF63080 /* SwiftUI.framework in Frameworks */,
+				2812A124C14DE87B104038DE /* WatchConnectivity.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		97C146EB1CF9000F007C117D /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -137,6 +183,19 @@
 				331C807B294A618700263BE5 /* RunnerTests.swift */,
 			);
 			path = RunnerTests;
+			sourceTree = "<group>";
+		};
+		5A6C80B821AAC24E882C6C53 /* QingWaterWatch */ = {
+			isa = PBXGroup;
+			children = (
+				95FCDA4552B8A01924AF5956 /* QingWaterWatchApp.swift */,
+				8EE975DFBB3380F19E5DBEF1 /* ContentView.swift */,
+				127A5355D671E96394A82B02 /* WatchSessionModel.swift */,
+				BD12879CD7ED599E09571E5C /* Info.plist */,
+				9A4E8CAE4A9992B822368FB1 /* Assets.xcassets */,
+			);
+			name = QingWaterWatch;
+			path = QingWaterWatch;
 			sourceTree = "<group>";
 		};
 		88200C1DA325291D8BDB7B24 /* Pods */ = {
@@ -174,6 +233,7 @@
 				88200C1DA325291D8BDB7B24 /* Pods */,
 				CFC5EE16F17C65D40D51B9FA /* Frameworks */,
 				CCCCB21A0269081A78AFDDB1 /* QingWaterWidget */,
+				5A6C80B821AAC24E882C6C53 /* QingWaterWatch */,
 			);
 			sourceTree = "<group>";
 		};
@@ -183,6 +243,7 @@
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
 				946760BA5426B43BBA9ED3E3 /* QingWaterWidget.appex */,
+				18BEA7696C5A51FB82C7CA50 /* QingWaterWatch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -199,6 +260,7 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
+				1F77FB01A345E77E2F278F27 /* WatchConnectivityBridge.swift */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -223,8 +285,18 @@
 				FD771231A44DAAA09EA04A0F /* iOS */,
 				0EF7625829C2C3BB1346B007 /* WidgetKit.framework */,
 				278BD991CCD723B7209AA1FD /* SwiftUI.framework */,
+				FCF36B5703E7F665CD889018 /* watchOS */,
+				AE0675FCA1AF18D650443FAA /* WatchConnectivity.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		FCF36B5703E7F665CD889018 /* watchOS */ = {
+			isa = PBXGroup;
+			children = (
+				0CAC1AF817DD668040078F2D /* Foundation.framework */,
+			);
+			name = watchOS;
 			sourceTree = "<group>";
 		};
 		FD771231A44DAAA09EA04A0F /* iOS */ = {
@@ -257,6 +329,23 @@
 			productReference = 331C8081294A63A400263BE5 /* RunnerTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		4B41C1F35377480611677E18 /* QingWaterWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 75BAA7430665E5EBE67ED549 /* Build configuration list for PBXNativeTarget "QingWaterWatch" */;
+			buildPhases = (
+				4974FCCB38113A90EFF98296 /* Sources */,
+				7E1F4EA7A8A8F4DBC63DF41D /* Frameworks */,
+				8DB7D1F44755F846261AA20F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QingWaterWatch;
+			productName = QingWaterWatch;
+			productReference = 18BEA7696C5A51FB82C7CA50 /* QingWaterWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
 		6AA493AA69E5F800FC6D11CF /* QingWaterWidget */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F09644E16599EFBEEA73F048 /* Build configuration list for PBXNativeTarget "QingWaterWidget" */;
@@ -287,11 +376,13 @@
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				34AA85B11A1C6DA92A46132B /* [CP] Embed Pods Frameworks */,
 				9D26CEC67995552F3046BF3A /* Embed Foundation Extensions */,
+				DF2B958B78D38F48497BDA52 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				99BF9FF6779B1A04D0DE4DFA /* PBXTargetDependency */,
+				9AFB47B9023D225533A8E958 /* PBXTargetDependency */,
 			);
 			name = Runner;
 			productName = Runner;
@@ -334,6 +425,7 @@
 				97C146ED1CF9000F007C117D /* Runner */,
 				331C8080294A63A400263BE5 /* RunnerTests */,
 				6AA493AA69E5F800FC6D11CF /* QingWaterWidget */,
+				4B41C1F35377480611677E18 /* QingWaterWatch */,
 			);
 		};
 /* End PBXProject section */
@@ -351,6 +443,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				4B07ED63927FDA0AC0124E80 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8DB7D1F44755F846261AA20F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00051595E8C39392A3B1E119 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -479,6 +579,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		4974FCCB38113A90EFF98296 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15F328D86E93EA809D7E7643 /* QingWaterWatchApp.swift in Sources */,
+				FD4363DFDA7515ADA886ED2E /* ContentView.swift in Sources */,
+				6418AA2F01678254F1E15B9C /* WatchSessionModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		97C146EA1CF9000F007C117D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -486,6 +596,7 @@
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */,
+				0C805F0F0214674D3387B185 /* WatchConnectivityBridge.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -502,6 +613,12 @@
 			name = QingWaterWidget;
 			target = 6AA493AA69E5F800FC6D11CF /* QingWaterWidget */;
 			targetProxy = 9A3E62B65C365DCB2EF39F7A /* PBXContainerItemProxy */;
+		};
+		9AFB47B9023D225533A8E958 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = QingWaterWatch;
+			target = 4B41C1F35377480611677E18 /* QingWaterWatch */;
+			targetProxy = 3522A6B59B5627A87A110C72 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -897,6 +1014,89 @@
 			};
 			name = Release;
 		};
+		B97C8F37249DF4B34533CE1D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = JH8478GAY6;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = QingWaterWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.nightelf.qingbushui.watch;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		DF03A52E3EC4D0D814A44040 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = JH8478GAY6;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = QingWaterWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.nightelf.qingbushui.watch;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Profile;
+		};
+		E108B468E5B8A312EBF710B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				DEVELOPMENT_TEAM = JH8478GAY6;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = QingWaterWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.nightelf.qingbushui.watch;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -906,6 +1106,16 @@
 				331C8088294A63A400263BE5 /* Debug */,
 				331C8089294A63A400263BE5 /* Release */,
 				331C808A294A63A400263BE5 /* Profile */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		75BAA7430665E5EBE67ED549 /* Build configuration list for PBXNativeTarget "QingWaterWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B97C8F37249DF4B34533CE1D /* Release */,
+				E108B468E5B8A312EBF710B3 /* Debug */,
+				DF03A52E3EC4D0D814A44040 /* Profile */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -4,7 +4,7 @@
 
 - **Write-only** dietary water when the user enables sync in Settings → Apple Health.
 - Each `addIntake` writes `volumeMl / 1000` liters with `clientRecordId = record.id`.
-- Apple Watch can surface hydration via the Health app; no watchOS companion in this slice.
+- Apple Watch can also surface hydration via the Health app; the dedicated companion is documented in `docs/APPLE_WATCH.md`.
 
 ## iOS
 
