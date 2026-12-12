@@ -172,13 +172,27 @@ class _ReminderSettingsPageState extends State<ReminderSettingsPage> {
                   ),
                   Padding(
                     padding: const EdgeInsets.all(16),
-                    child: Text(
-                      l10n.reminderNote,
-                      style: const TextStyle(
-                        color: QwColors.muted,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.smartPacingNote,
+                          style: const TextStyle(
+                            color: QwColors.muted,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          l10n.reminderNote,
+                          style: const TextStyle(
+                            color: QwColors.muted,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

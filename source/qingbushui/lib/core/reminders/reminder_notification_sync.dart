@@ -1,6 +1,8 @@
+import '../../l10n/app_locale.dart';
 import '../hydration/hydration_store.dart';
 import '../hydration/models.dart';
 import 'reminder_schedule_planner.dart';
+import 'reminder_smart_pacing.dart';
 
 abstract class ReminderNotificationGateway {
   Future<void> cancelAll();
@@ -19,16 +21,38 @@ class ReminderNotificationSync {
 
   final ReminderNotificationGateway gateway;
 
-  Future<void> sync(ReminderPrefs prefs) async {
+  Future<void> sync(
+    ReminderPrefs prefs, {
+    int? todayTotalMl,
+    int? dailyGoalMl,
+  }) async {
     await gateway.cancelAll();
+    final locale = HydrationStore.currentLocale();
+    final total = todayTotalMl;
+    final goal = dailyGoalMl;
+
     for (final slot in ReminderSchedulePlanner.dailySlots(
       prefs,
-      locale: HydrationStore.currentLocale(),
+      locale: locale,
     )) {
+      var body = slot.body;
+      if (total != null && goal != null) {
+        final level = ReminderSmartPacing.levelForSlot(
+          todayTotalMl: total,
+          dailyGoalMl: goal,
+          slotHour: slot.hour,
+          slotMinute: slot.minute,
+        );
+        body = ReminderSmartPacing.softBody(
+          level: level,
+          defaultBody: slot.body,
+          isZh: locale == AppLocale.zh,
+        );
+      }
       await gateway.scheduleDaily(
         id: slot.id,
         title: slot.title,
-        body: slot.body,
+        body: body,
         hour: slot.hour,
         minute: slot.minute,
       );

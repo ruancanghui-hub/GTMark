@@ -21,6 +21,19 @@ Future<void> appBootstrap() async {
 
 void _onHydrationChanged() {
   unawaited(HomeWidgetSync.sync());
+  unawaited(_resyncRemindersSafely());
+}
+
+Future<void> _resyncRemindersSafely() async {
+  try {
+    await ReminderNotifications.sync(
+      HydrationStore.of().reminders,
+      requestPermissions: false,
+    );
+  } catch (error, stackTrace) {
+    debugPrint('Reminder resync skipped: $error');
+    debugPrint('$stackTrace');
+  }
 }
 
 Future<void> _initializeRemindersSafely() async {

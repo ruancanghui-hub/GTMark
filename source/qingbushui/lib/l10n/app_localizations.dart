@@ -346,6 +346,9 @@ class AppLocalizations {
   String get remindersRebuildNote => isZh
       ? '修改设置后会重新安排本地通知。'
       : 'Local notifications are rebuilt whenever you change these settings.';
+  String get smartPacingNote => isZh
+      ? '智能节奏：达标或领先时，提醒文案会更轻柔；每次记录后自动更新。'
+      : 'Smart pacing: reminder copy softens when you are ahead or at goal, and updates after each log.';
   String get editTime => isZh ? '编辑时间' : 'Edit time';
 
   String dailyRemindersStatus(int count, bool permitted, bool enabled) {
